@@ -1,0 +1,3261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Grade 11 Effective Communication — Interactive Evaluative Assessment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Semantic & Mockup Tokens (harmonized with Briefing) */
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-bg: #ecf5f0;
+      --positive-border: #9bc4b1;
+      --error-bg: #fdf2f1;
+      --error-border: #eab3ae;
+      --warning: #785008;
+      --warning-bg: #fdf6e3;
+      --warning-border: #e7ce8b;
+      --secondary-bg: #edf4f6;
+      --secondary-border: #b6ced6;
+      --chip-bg: #f5e6c4;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Stimulus Mockup Tokens */
+      --poster-red: #b42318;
+      --poster-cream: #fffdf8;
+      --poster-blue-tint: #eef5f7;
+      --slide-bad-red: #c0261b;
+      --slide-bad-yellow: #ebe48a;
+      --slide-good-navy: #162e51;
+      --slide-good-gray: #2b2f36;
+      --map-exit-red: #c93428;
+      --map-aisle-green: #2b6e52;
+      --map-bay-slate: #d8d5cc;
+      --chat-bg: #f7f6f2;
+      --chat-bubble: #ffffff;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* 3. Tool Type Scale */
+      --display-size:  clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size:  clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size:     clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size:    0.75rem;
+
+      /* 4. Spacing Scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus Rings */
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+      line-height: 1.45;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.3fr 1fr;
+      gap: var(--space-md);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+      display: flex;
+    }
+    .progress-seg-correct {
+      background: var(--positive);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-seg-wrong {
+      background: var(--error);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--btn-secondary-border);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-secondary[aria-pressed="true"],
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border: 1px solid var(--error);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Control Deck (Filters + Navigator Matrix) */
+    .control-deck {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .select-input {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      cursor: pointer;
+    }
+
+    /* 60-Item Navigator Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .matrix-cell {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      min-height: 32px;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-cell:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .matrix-cell.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .matrix-cell.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .matrix-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--badge-radius);
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+    .dot-unanswered { background: var(--surface-container-low); border: 1px solid var(--outline-variant); }
+    .dot-correct { background: var(--positive); }
+    .dot-wrong { background: var(--error); }
+
+    /* Competency Breakdown Bars */
+    .domain-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .domain-bar-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .domain-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .domain-bar-track {
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .domain-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Part Section Header */
+    .part-header {
+      margin-top: var(--space-xl);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .part-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Stimulus Module (2-Column Spatial Contiguity) */
+    .stimulus-module {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .stimulus-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .stimulus-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .stimulus-tag {
+      background: var(--chip-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .stimulus-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Questions Column */
+    .questions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .question-card.state-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .question-card.state-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .question-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .question-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .question-status-pill {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .pill-pending {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .pill-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .pill-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .question-stem {
+      font-weight: 600;
+      font-size: 0.975rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.5;
+    }
+
+    /* Choice Buttons */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .choice-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-2xs) var(--space-xs);
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+
+    /* Evaluated Option States */
+    .choice-btn.is-right-key {
+      background: var(--positive-bg);
+      border-color: var(--positive-border);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+    .choice-btn.is-right-key .choice-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .choice-btn.is-right-key .choice-tag {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .choice-btn.is-user-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .choice-btn.is-user-wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .choice-btn.is-user-wrong .choice-tag {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .choice-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    /* Immediate Automatic Rationale Reveal */
+    .rationale-box {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-md);
+      animation: revealFade var(--dur-short) var(--ease-out);
+    }
+    @keyframes revealFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .rationale-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .rationale-verdict {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .verdict-ok { color: var(--positive); }
+    .verdict-err { color: var(--error); }
+    .competency-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-bg);
+      border: 1px solid var(--secondary-border);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .rationale-body {
+      font-size: 0.8875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .rationale-distractors {
+      margin: var(--space-sm) 0 0 0;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .rationale-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: var(--space-sm);
+    }
+    .retry-link {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: transparent;
+      border: 1px solid var(--btn-secondary-border);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .retry-link:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* ========================================================================
+       STIMULUS VISUAL MOCKUPS & ILLUSTRATIONS
+       ======================================================================== */
+    .mockup-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .mockup-caption {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: var(--space-xs);
+    }
+    .scene-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Memo Mockup (Stimulus 1) */
+    .memo-sheet {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-top: 4px solid var(--secondary);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .memo-letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1.5px solid var(--outline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .memo-meta-grid {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: var(--space-2xs) var(--space-sm);
+      font-size: 0.8125rem;
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .memo-meta-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Poster Mockup (Stimulus 3) */
+    .kitchen-poster {
+      background: var(--poster-cream);
+      border: 3px solid var(--poster-red);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .kitchen-poster-head {
+      background: var(--poster-red);
+      color: var(--on-error);
+      text-align: center;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .kitchen-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+    }
+    .kitchen-step-tile {
+      background: var(--poster-blue-tint);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .kitchen-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--badge-radius);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      margin-bottom: var(--space-xs);
+    }
+    .kitchen-poster-foot {
+      background: var(--surface-container);
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--on-surface);
+    }
+
+    /* Multi-Channel Workspace (Stimulus 4) */
+    .channel-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .channel-tab-btn {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .channel-tab-btn[aria-selected="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .channel-preview-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.84rem;
+    }
+
+    /* Email & Chat Transcripts (Stimulus 5, 6, 7, 9) */
+    .email-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .email-bar {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .email-body {
+      padding: var(--space-md);
+      font-size: 0.875rem;
+    }
+    .sentence-block {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-xs);
+      font-size: 0.835rem;
+    }
+    .sentence-idx {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 1px 6px;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    .chat-feed {
+      background: var(--chat-bg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chat-msg {
+      background: var(--chat-bubble);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.825rem;
+      line-height: 1.48;
+    }
+    .chat-sender {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-2xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chat-sender.is-conflict { color: var(--error); }
+    .chat-sender.is-lead { color: var(--tertiary); }
+
+    /* Side-by-Side Comparison (Stimulus 12, 13, 14) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .notice-box {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.8rem;
+      background: var(--surface-container-low);
+    }
+    .notice-box.is-weak {
+      border-top: 3px solid var(--error);
+      background: var(--error-bg);
+    }
+    .notice-box.is-strong {
+      border-top: 3px solid var(--positive);
+      background: var(--positive-bg);
+    }
+
+    /* Slide 1 vs Slide 2 literal visual mockups */
+    .slide-canvas {
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+    .slide-bad-title {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 0.72rem;
+      color: var(--slide-bad-red);
+      line-height: 1.15;
+      margin-bottom: var(--space-xs);
+    }
+    .slide-bad-body {
+      font-size: 0.56rem;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: var(--slide-bad-yellow);
+      background: var(--surface-container-low);
+      letter-spacing: 0.02em;
+    }
+    .slide-good-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--slide-good-navy);
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--primary-container);
+      padding-bottom: var(--space-xs);
+    }
+    .slide-good-bullets {
+      margin: 0;
+      padding-left: var(--space-md);
+      font-size: 0.76rem;
+      color: var(--slide-good-gray);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Data Tables */
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      background: var(--surface-container-low);
+    }
+    .dossier-table th {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .dossier-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Empty / Filtered state */
+    .empty-banner {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-xl);
+      text-align: center;
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Footer */
+    .source-footer {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container & Responsive Queries */
+    @container (max-width: 440px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .kitchen-steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 980px) {
+      .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .control-deck { grid-template-columns: 1fr; }
+      .stimulus-module { grid-template-columns: 1fr; }
+      .matrix-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .telemetry-grid { grid-template-columns: 1fr; }
+      .matrix-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .compare-grid { grid-template-columns: 1fr; }
+      .stimulus-panel, .question-card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Masthead -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Evaluative Assessment</span>
+          <span class="dossier-meta">Grade 11 Effective Communication · Term 3 · 60 Items · 15 Workplace Stimuli</span>
+        </div>
+        <span class="dossier-meta" id="save-status-indicator">Progress Synced</span>
+      </div>
+      <h1 class="title">Effective Communication: Workplace &amp; Collaborative Assessment</h1>
+      <p class="standfirst">
+        Evaluate real-world memos, customer escalations, meeting dynamics, visual designs, and immersion feedback. Select an option on any item to immediately reveal the verified key, competency alignment, and pedagogical rationale.
+      </p>
+    </header>
+
+    <!-- Live Mastery Telemetry -->
+    <section aria-label="Assessment Progress and Mastery Metrics" class="telemetry-grid">
+      <div class="figure-card">
+        <div class="figure-card-label">Completion Progress</div>
+        <div class="value" id="metric-progress">0 / 60</div>
+        <div class="figure-card-sub" id="metric-progress-sub">Select an answer below to begin</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-seg-correct" id="bar-correct" style="width: 0%;"></div>
+          <div class="progress-seg-wrong" id="bar-wrong" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-card-label">Evaluated Accuracy</div>
+        <div class="value" id="metric-accuracy">—</div>
+        <div class="figure-card-sub" id="metric-accuracy-sub">0 correct · 0 to review</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-card-label">Competency Readiness</div>
+        <div class="value" id="metric-readiness">Awaiting Data</div>
+        <div class="figure-card-sub" id="metric-readiness-sub">Answer items to profile strengths &amp; gaps</div>
+      </div>
+
+      <div class="figure-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-sm);">
+        <div class="figure-card-label">Assessment Actions</div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+          <button type="button" class="btn btn-primary" onclick="exportResultsCsv()">
+            <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Export CSV
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Controls + 60-Item Navigator Matrix -->
+    <section class="aside-box" aria-label="Assessment Controls and Item Index">
+      <div class="control-deck">
+        <div>
+          <div class="filter-row">
+            <div class="field-group">
+              <label class="field-label" for="part-filter">Filter by Examination Part</label>
+              <select id="part-filter" class="select-input" onchange="setPartFilter(this.value)">
+                <option value="all">All 6 Parts (Items 1–60)</option>
+                <option value="1">Part I: Workplace Documents (1–9)</option>
+                <option value="2">Part II: Correspondence &amp; Tone (10–18)</option>
+                <option value="3">Part III: Team Meetings (19–28)</option>
+                <option value="4">Part IV: Project Collaboration (29–38)</option>
+                <option value="5">Part V: Visual Design &amp; Restructuring (39–56)</option>
+                <option value="6">Part VI: Self-Evaluation &amp; Growth (57–60)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="status-filter">Response Status</label>
+              <select id="status-filter" class="select-input" onchange="setStatusFilter(this.value)">
+                <option value="all">Show All Items</option>
+                <option value="unanswered">Unanswered Only</option>
+                <option value="wrong">Missed / Needs Review</option>
+                <option value="correct">Answered Correctly</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="domain-bars" id="domain-bars-container"></div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+            <span class="field-label">60-Item Quick Navigator (Click to Jump)</span>
+            <span class="dossier-meta" id="visible-count-label">Showing 60 items</span>
+          </div>
+          <div class="matrix-grid" id="item-matrix"></div>
+          <div class="matrix-legend">
+            <span><span class="legend-dot dot-unanswered"></span>Unanswered</span>
+            <span><span class="legend-dot dot-correct"></span>Correct</span>
+            <span><span class="legend-dot dot-wrong"></span>Needs Review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Assessment Container -->
+    <main id="assessment-root" aria-live="polite"></main>
+
+    <footer class="source-footer">
+      <div>
+        <strong>Source Grounding:</strong> Adapted from the Grade 11 Senior High School Term 3 Summative Assessment in Effective Communication (School Year 2026–2027), Davao City workplace &amp; community scenarios.
+      </div>
+      <div class="dossier-meta">Interactive Evaluative Edition · Local State Persisted</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA MODEL: 6 PARTS, 15 STIMULI, 60 ITEMS WITH VERIFIED KEYS & RATIONALES
+    // =========================================================================
+
+    const PARTS = [
+      { id: 1, roman: `Part I`, title: `Workplace Documents and Internal Communication`, range: `Items 1–9` },
+      { id: 2, roman: `Part II`, title: `Professional Correspondence and Tone Management`, range: `Items 10–18` },
+      { id: 3, roman: `Part III`, title: `Team Meetings and Collaborative Problem-Solving`, range: `Items 19–28` },
+      { id: 4, roman: `Part IV`, title: `Project Collaboration, Roles, and Disagreements`, range: `Items 29–38` },
+      { id: 5, roman: `Part V`, title: `Visual Design, Audience Adaptation, and Document Restructuring`, range: `Items 39–56` },
+      { id: 6, roman: `Part VI`, title: `Self-Evaluation, Feedback Reception, and Professional Growth`, range: `Items 57–60` }
+    ];
+
+    const STIMULI = [
+      {
+        id: 1,
+        part: 1,
+        tag: `Stimulus 01 · Items 1–3`,
+        title: `Office Memo on New Attendance System`,
+        subtitle: `Mindanao Fresh Foods Corporation · Km. 12, Sasa, Davao City`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="memo-sheet">
+                <div class="memo-letterhead">
+                  <div>
+                    <div style="font-family:var(--font-headline);font-weight:700;font-size:0.95rem;">Mindanao Fresh Foods Corporation</div>
+                    <div style="font-size:0.75rem;color:var(--on-surface-variant);font-style:italic;">Km. 12, Sasa, Davao City</div>
+                  </div>
+                  <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+                    <rect x="2" y="2" width="44" height="44" rx="4" fill="var(--secondary-bg)" stroke="var(--secondary)" stroke-width="1.5"/>
+                    <path d="M16 26c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M20 28c0-2.2 1.8-4 4-4s4 1.8 4 4v5" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M13 24c0-6.1 4.9-11 11-11s11 4.9 11 11" fill="none" stroke="var(--data-2)" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round"/>
+                    <line x1="24" y1="31" x2="24" y2="36" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div style="font-family:var(--font-label);font-weight:700;letter-spacing:0.12em;font-size:0.8rem;margin-bottom:var(--space-sm);color:var(--secondary);">MEMORANDUM</div>
+                <div class="memo-meta-grid">
+                  <span class="memo-meta-key">TO:</span><span>All Plant Employees</span>
+                  <span class="memo-meta-key">FROM:</span><span>Ms. Liza Ramos, HR Manager, Mindanao Fresh Foods Corp.</span>
+                  <span class="memo-meta-key">DATE:</span><span>3 November 2026</span>
+                  <span class="memo-meta-key">SUBJECT:</span><span><strong>New Biometric Attendance System</strong></span>
+                </div>
+                <p style="margin:0 0 var(--space-sm) 0;">Starting <strong>December 1</strong>, all employees must log in and out using the fingerprint scanners at <strong>Gate 2</strong>. Manual logbooks will no longer be accepted.</p>
+                <p style="margin:0 0 var(--space-sm) 0;"><strong>Why the change?</strong> The system will reduce payroll errors and speed up salary release.</p>
+                <p style="margin:0 0 var(--space-xs) 0;"><strong>What you need to do:</strong></p>
+                <ul style="margin:0 0 var(--space-sm) 0;padding-left:var(--space-lg);">
+                  <li>Register your fingerprint at the HR Office on or before <strong>25 November</strong>.</li>
+                  <li>Bring your company ID.</li>
+                </ul>
+                <p style="margin:0;color:var(--on-surface-variant);font-size:0.8125rem;">Please call Local 114 for questions. Thank you for your cooperation.</p>
+              </div>
+              <div class="mockup-caption">Visual Mockup — Standard Administrative Memo Structure</div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 2,
+        part: 1,
+        tag: `Stimulus 02 · Items 4–6`,
+        title: `The Pre-Shift Briefing`,
+        subtitle: `9:45 PM · Call Center Floor, Davao City · 20 Agents`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <svg class="scene-svg" viewBox="0 0 460 190" aria-hidden="true">
+                <rect x="0" y="0" width="460" height="190" rx="6" fill="var(--surface-container)"/>
+                <!-- Wall Alert Screen -->
+                <rect x="16" y="14" width="168" height="58" rx="4" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="26" y="33" fill="var(--primary-container)" font-family="Geist Mono, monospace" font-size="10" font-weight="700">9:45 PM · SHIFT IN 15 MIN</text>
+                <text x="26" y="50" fill="var(--on-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600">TYPHOON SIGNAL: CEBU</text>
+                <text x="26" y="64" fill="var(--secondary-border)" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">AHT Target: &lt; 7:00 mins</text>
+                <!-- Team Leader Marco -->
+                <circle cx="242" cy="52" r="16" fill="var(--secondary)"/>
+                <path d="M222 104c0-15 9-24 20-24s20 9 20 24v16h-40z" fill="var(--secondary)"/>
+                <text x="242" y="135" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700">MARCO (TEAM LEAD)</text>
+                <!-- Speech Bubble -->
+                <rect x="275" y="16" width="170" height="52" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+                <text x="285" y="34" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">Pause → Acknowledge → Solve</text>
+                <text x="285" y="50" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Need help? Raise your hand!</text>
+                <!-- Work Pod & Agents -->
+                <rect x="24" y="146" width="412" height="10" rx="2" fill="var(--outline-variant)"/>
+                <circle cx="70" cy="118" r="11" fill="var(--data-2)"/>
+                <rect x="54" y="131" width="32" height="15" rx="3" fill="var(--data-2)"/>
+                <circle cx="135" cy="118" r="11" fill="var(--data-3)"/>
+                <rect x="119" y="131" width="32" height="15" rx="3" fill="var(--data-3)"/>
+                <circle cx="325" cy="118" r="11" fill="var(--data-1)"/>
+                <rect x="309" y="131" width="32" height="15" rx="3" fill="var(--data-1)"/>
+                <circle cx="390" cy="118" r="11" fill="var(--data-4)"/>
+                <rect x="374" y="131" width="32" height="15" rx="3" fill="var(--data-4)"/>
+                <text x="230" y="176" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="9.5">WORK POD · 20 NIGHT-SHIFT AGENTS STANDING BY</text>
+              </svg>
+              <div class="aside-box" style="margin-top:var(--space-sm);border-radius:var(--rounded);">
+                <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Briefing Transcript</div>
+                <p style="margin:0;font-style:italic;font-size:0.875rem;">
+                  “Okay, team, quick one before we log in. There’s a typhoon signal in Cebu, so expect more calls from stranded customers. Be patient with them; they’re stressed. If a customer cries, pause, acknowledge, then solve. Need help? Raise your hand and I’ll jump in. Let’s keep our average handling time under seven minutes. We’ve got this. Let’s go!”
+                </p>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 3,
+        part: 1,
+        tag: `Stimulus 03 · Items 7–9`,
+        title: `The Kitchen Handwashing Poster`,
+        subtitle: `Bahay Kainan Restaurant · Beside Food Prep Sink · ESL Staff Context`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="kitchen-poster">
+                <div class="kitchen-poster-head">Clean Hands Save Lives and Food!</div>
+                <div class="kitchen-steps-grid">
+                  <div class="kitchen-step-tile">
+                    <div class="kitchen-step-num">1</div>
+                    <svg width="44" height="36" viewBox="0 0 44 36" style="display:block;margin:0 auto var(--space-xs);" aria-hidden="true">
+                      <path d="M14 6v8m16-8v8" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                      <circle cx="22" cy="11" r="4" fill="var(--data-1)" opacity="0.25"/>
+                      <rect x="10" y="20" width="24" height="8" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+                    </svg>
+                    <strong>Wet &amp; Apply Soap</strong>
+                    <div style="font-size:0.74rem;color:var(--on-surface-variant);">Use clean running water</div>
+                  </div>
+                  <div class="kitchen-step-tile">
+                    <div class="kitchen-step-num">2</div>
+                    <svg width="44" height="36" viewBox="0 0 44 36" style="display:block;margin:0 auto var(--space-xs);" aria-hidden="true">
+                      <circle cx="22" cy="18" r="12" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+                      <text x="22" y="22" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="var(--secondary)">20s</text>
+                    </svg>
+                    <strong>Scrub Thoroughly</strong>
+                    <div style="font-size:0.74rem;color:var(--on-surface-variant);">Palms, backs &amp; between fingers</div>
+                  </div>
+                  <div class="kitchen-step-tile">
+                    <div class="kitchen-step-num">3</div>
+                    <svg width="44" height="36" viewBox="0 0 44 36" style="display:block;margin:0 auto var(--space-xs);" aria-hidden="true">
+                      <path d="M15 8c0 5 3 8 3 12a3 3 0 0 1-6 0c0-4 3-7 3-12zm14 0c0 5 3 8 3 12a3 3 0 0 1-6 0c0-4 3-7 3-12z" fill="var(--secondary-bg)" stroke="var(--secondary)" stroke-width="1.5"/>
+                    </svg>
+                    <strong>Rinse Clean</strong>
+                    <div style="font-size:0.74rem;color:var(--on-surface-variant);">Wash away all lather</div>
+                  </div>
+                  <div class="kitchen-step-tile">
+                    <div class="kitchen-step-num">4</div>
+                    <svg width="44" height="36" viewBox="0 0 44 36" style="display:block;margin:0 auto var(--space-xs);" aria-hidden="true">
+                      <rect x="12" y="7" width="20" height="22" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+                      <line x1="16" y1="14" x2="28" y2="14" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                      <line x1="16" y1="20" x2="25" y2="20" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                    </svg>
+                    <strong>Dry Completely</strong>
+                    <div style="font-size:0.74rem;color:var(--on-surface-variant);">Single-use paper towel</div>
+                  </div>
+                </div>
+                <div class="kitchen-poster-foot">Mandatory under City Health Ordinance No. 204.</div>
+              </div>
+              <div class="mockup-caption">Visual Mockup — High-Contrast Kitchen Sink Signage</div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 4,
+        part: 2,
+        tag: `Stimulus 04 · Items 10–12`,
+        title: `The Delayed Solar Installation`,
+        subtitle: `Mara · Sales Associate at Kalinaw Solar, Davao City`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-md);align-items:center;margin-bottom:var(--space-md);">
+                <svg width="86" height="72" viewBox="0 0 86 72" aria-hidden="true">
+                  <polygon points="8,42 43,16 78,42" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.8"/>
+                  <rect x="24" y="25" width="38" height="16" transform="skewX(-12)" fill="var(--secondary)" opacity="0.88"/>
+                  <line x1="36" y1="25" x2="33" y2="41" stroke="var(--surface-container-low)" stroke-width="1"/>
+                  <line x1="49" y1="25" x2="46" y2="41" stroke="var(--surface-container-low)" stroke-width="1"/>
+                  <rect x="16" y="42" width="54" height="22" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <circle cx="70" cy="14" r="7" fill="var(--primary-container)"/>
+                </svg>
+                <div style="font-size:0.825rem;">
+                  <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Verified Operational Facts</div>
+                  <ul style="margin:0;padding-left:var(--space-md);line-height:1.5;">
+                    <li><strong>Cause:</strong> Manila solar shipment delayed <strong>2 days</strong> (severe port congestion).</li>
+                    <li><strong>New Schedule:</strong> Rescheduled installation on <strong>December 8</strong>.</li>
+                    <li><strong>Goodwill Offer:</strong> Complimentary complete system check 6 months post-install.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Interactive Channel Audience Preview</div>
+              <div class="channel-tabs" role="tablist" aria-label="Kalinaw Solar communication channels">
+                <button type="button" class="channel-tab-btn" role="tab" aria-selected="true" onclick="switchSolarTab(this, 0)">(a) Client Email: Mr. Dela Cruz</button>
+                <button type="button" class="channel-tab-btn" role="tab" aria-selected="false" onclick="switchSolarTab(this, 1)">(b) Team Chat: Technician Jun</button>
+                <button type="button" class="channel-tab-btn" role="tab" aria-selected="false" onclick="switchSolarTab(this, 2)">(c) Public Facebook Advisory</button>
+              </div>
+              <div class="channel-preview-card" id="solar-channel-preview">
+                <strong>Audience:</strong> Homeowner awaiting installation (Formal, Empathetic, Fact-Focused)<br>
+                <strong>Required Register:</strong> Courteous acknowledgement of patience + transparent port delay cause + concrete rescheduled date (Dec 8) + goodwill service check.
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 5,
+        part: 2,
+        tag: `Stimulus 05 · Items 13–15`,
+        title: `Customer Email Regarding Delayed Laptop Order`,
+        subtitle: `Kyle · Customer Service Officer at TechNook Davao`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="email-card" style="margin-bottom:var(--space-sm);">
+                <div class="email-bar">
+                  <span><strong>From:</strong> Rhea Santos &lt;Customer&gt;</span>
+                  <span class="stimulus-tag" style="background:var(--error-bg);color:var(--error);">Escalation · 10 Days Late</span>
+                </div>
+                <div class="email-body" style="font-style:italic;">
+                  “I ordered a laptop on 20 November and paid in full. It is now 10 days late and no one answers my calls. This is unacceptable. I want a refund or my laptop NOW.”
+                </div>
+              </div>
+              <div class="aside-box" style="border-radius:var(--rounded);">
+                <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Internal Operational Context · TechNook Davao</div>
+                <div style="display:grid;grid-template-columns:1fr auto;gap:var(--space-sm);align-items:center;">
+                  <ul style="margin:0;padding-left:var(--space-md);font-size:0.82rem;line-height:1.5;">
+                    <li><strong>Root Cause:</strong> National supplier warehouse glitch.</li>
+                    <li><strong>Transit Status:</strong> Shipped; arrives Davao hub <strong>December 4</strong>.</li>
+                    <li><strong>Policy Options:</strong> Immediate full refund <em>OR</em> complimentary padded laptop sleeve if waiting for delivery.</li>
+                  </ul>
+                  <svg width="56" height="46" viewBox="0 0 56 46" aria-hidden="true">
+                    <rect x="6" y="8" width="44" height="26" rx="3" fill="var(--secondary-bg)" stroke="var(--secondary)" stroke-width="1.5"/>
+                    <line x1="2" y1="38" x2="54" y2="38" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="14" y="14" width="28" height="14" fill="var(--surface-container-low)"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 6,
+        part: 2,
+        tag: `Stimulus 06 · Items 16–18`,
+        title: `The Formal Leave Request`,
+        subtitle: `Jamie Lim · Grade 11 Work Immersion Student (Logistics Dept.)`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="email-card">
+                <div class="email-bar">
+                  <span><strong>To:</strong> Ms. Cruz (Warehouse Supervisor)</span>
+                  <span class="dossier-meta">Target Leave: Dec 12, 2026 (Cebu)</span>
+                </div>
+                <div class="email-body">
+                  <div class="dossier-meta" style="margin-bottom:var(--space-sm);">Drafted Sentence Blocks (Unordered Source Material)</div>
+                  <div class="sentence-block"><span class="sentence-idx">(1)</span><span>I will finish the weekly inventory report before I leave on 11 December.</span></div>
+                  <div class="sentence-block"><span class="sentence-idx">(2)</span><span>Dear Ms. Cruz,</span></div>
+                  <div class="sentence-block"><span class="sentence-idx">(3)</span><span>May I request a leave of absence on 12 December 2026 to attend a family event in Cebu?</span></div>
+                  <div class="sentence-block"><span class="sentence-idx">(4)</span><span>Thank you for considering my request.</span></div>
+                  <div class="sentence-block"><span class="sentence-idx">(5)</span><span>Respectfully, Jamie Lim.</span></div>
+                  <div class="sentence-block"><span class="sentence-idx">(6)</span><span>My teammate Ana has agreed to cover my urgent dispatch tasks during that day.</span></div>
+                </div>
+              </div>
+              <div class="mockup-caption">Visual Mockup — Scrambled Draft Components for Structural Sequencing</div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 7,
+        part: 3,
+        tag: `Stimulus 07 · Items 19–23`,
+        title: `The Weekly Marketing Meeting`,
+        subtitle: `Pacific Coast Resort, Samal Island · Objective: Reverse Weekday Booking Drop`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <svg class="scene-svg" viewBox="0 0 460 112" style="margin-bottom:var(--space-sm);" aria-hidden="true">
+                <rect x="0" y="0" width="460" height="112" rx="6" fill="var(--surface-container)"/>
+                <ellipse cx="230" cy="64" rx="145" ry="26" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <circle cx="96" cy="40" r="13" fill="var(--secondary)"/>
+                <text x="96" y="44" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="9" font-weight="700">DI</text>
+                <text x="96" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700">DINA (MGR)</text>
+
+                <circle cx="230" cy="28" r="13" fill="var(--data-2)"/>
+                <text x="230" y="32" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="9" font-weight="700">PA</text>
+                <text x="230" y="65" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700">PAOLO</text>
+
+                <circle cx="364" cy="40" r="13" fill="var(--data-3)"/>
+                <text x="364" y="44" text-anchor="middle" fill="var(--on-primary)" font-family="Geist Mono, monospace" font-size="9" font-weight="700">CA</text>
+                <text x="364" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700">CAMILLE</text>
+                <text x="230" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="8.5">PACIFIC COAST RESORT · WEEKDAY BOOKING STRATEGY</text>
+              </svg>
+              <div class="chat-feed">
+                <div class="chat-msg">
+                  <div class="chat-sender is-lead">Dina (Manager)</div>
+                  We need a concrete plan to raise weekday bookings. Any ideas from the team?
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender">Paolo</div>
+                  I think we should lower our room rates across the board.
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender is-lead">Dina (Manager)</div>
+                  Thanks, Paolo. When you say lower, by how much, and for which specific room types?
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender">Paolo</div>
+                  Maybe 15 percent, mostly for our standard deluxe rooms.
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender is-conflict">Camille (Initial Remark)</div>
+                  That would cut our revenue. Your idea is wrong.
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender is-lead">Dina (Manager)</div>
+                  Camille, let’s focus on the idea rather than the person. Could you tell us which specific part concerns you?
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender">Camille (Revised Response)</div>
+                  Sorry about that. I’m worried that a flat price cut will reduce overall profit margins. A promotional package that includes a complimentary buffet breakfast might attract guests without degrading our base room prices.
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender is-lead">Dina → Paolo → Consensus</div>
+                  Dina checks Paolo’s reaction → Paolo proposes a 1-month pilot test → Dina summarizes: <em>“We will pilot a weekday breakfast package for one month, and Camille will draft the promotional offer by Friday.”</em>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 8,
+        part: 3,
+        tag: `Stimulus 08 · Items 24–28`,
+        title: `First Month at BuildRight Hardware`,
+        subtitle: `Ben · Senior High School Work Immersion Sales Assistant, Davao City`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div style="display:flex;align-items:center;gap:var(--space-md);margin-bottom:var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--outline-variant);">
+                <svg width="64" height="54" viewBox="0 0 64 54" aria-hidden="true">
+                  <rect x="6" y="14" width="52" height="34" rx="3" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+                  <rect x="10" y="6" width="44" height="10" rx="2" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <line x1="16" y1="28" x2="36" y2="28" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="16" y1="36" x2="28" y2="36" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="46" cy="32" r="6" fill="var(--data-2)"/>
+                </svg>
+                <div style="font-size:0.83rem;">
+                  <strong>BuildRight Hardware · Davao City</strong><br>
+                  <span style="color:var(--on-surface-variant);">5 Probationary Workplace Scenarios testing upward inquiry, peer feedback, error accountability, negotiation, and critical questioning.</span>
+                </div>
+              </div>
+              <table class="dossier-table">
+                <thead>
+                  <tr><th>Item</th><th>Context &amp; Counterpart</th><th>Core Challenge</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="num-col" style="text-align:left;">24</td><td>Interview · Branch Manager</td><td>Rotating &amp; weekend shifts vs. school schedule</td></tr>
+                  <tr><td class="num-col" style="text-align:left;">25</td><td>Dispatch · Co-worker Lito</td><td>Missing mandatory signed packing list (Cruz order)</td></tr>
+                  <tr><td class="num-col" style="text-align:left;">26</td><td>Audit · Store Supervisor</td><td>Two computation errors on morning sales invoice</td></tr>
+                  <tr><td class="num-col" style="text-align:left;">27</td><td>Supplier · Cement Distributor</td><td>Seeking 10% on 200 bags; offered only 3%</td></tr>
+                  <tr><td class="num-col" style="text-align:left;">28</td><td>Briefing · Colleague Mia</td><td>Evaluating proposed digital delivery-tracking app</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 9,
+        part: 4,
+        tag: `Stimulus 09 · Items 29–33`,
+        title: `The Green Davao Proposal Team Chat`,
+        subtitle: `CENRO School-and-Community Recycling Hub Grant · Due Friday 5:00 PM`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div style="background:var(--surface-container);padding:var(--space-sm);border-radius:var(--rounded);margin-bottom:var(--space-sm);border:1px solid var(--outline-variant);">
+                <div class="dossier-meta" style="margin-bottom:var(--space-xs);">PHP 60,000 Grant Cap Budget Resolution</div>
+                <div style="font-size:0.76rem;margin-bottom:var(--space-2xs);display:flex;justify-content:space-between;">
+                  <span>Initial Proposal (Ramon): PHP 45k Bins + PHP 15k Remainder</span>
+                  <span style="color:var(--error);font-weight:700;">Over-weighted</span>
+                </div>
+                <div style="height:10px;background:var(--surface-container-low);border-radius:var(--rounded);overflow:hidden;display:flex;margin-bottom:var(--space-sm);border:1px solid var(--outline-variant);">
+                  <div style="width:75%;background:var(--error);"></div>
+                  <div style="width:25%;background:var(--data-context);"></div>
+                </div>
+                <div style="font-size:0.76rem;margin-bottom:var(--space-2xs);display:flex;justify-content:space-between;">
+                  <span>Consensus (Ivy): PHP 28k Local Bins + PHP 32k Workshops &amp; Logistics</span>
+                  <span style="color:var(--positive);font-weight:700;">Balanced</span>
+                </div>
+                <div style="height:10px;background:var(--surface-container-low);border-radius:var(--rounded);overflow:hidden;display:flex;border:1px solid var(--outline-variant);">
+                  <div style="width:46.7%;background:var(--secondary);"></div>
+                  <div style="width:53.3%;background:var(--positive);"></div>
+                </div>
+              </div>
+              <div class="chat-feed">
+                <div class="chat-msg">
+                  <div class="chat-sender is-lead">Ivy (Project Lead)</div>
+                  Ramon → waste statistics; Noel → expense sheet; Tess → graphic layout; Ivy → rationale &amp; integration. Shared cloud drafts due <strong>Wednesday 3:00 PM</strong> for peer review.
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender">Ramon &amp; Tess</div>
+                  Ramon uploads Davao City waste data to <code>Drafts/Data</code> by <strong>Wed 12:00 PM</strong> (early). Tess uploads a <strong>standardized document template</strong> (pre-set fonts, margins, heading styles).
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender is-conflict">Noel ↔ Ramon (Budget Tension)</div>
+                  Noel flags PHP 45,000 bins against the PHP 60,000 cap; Ramon defends durability. Ivy proposes <strong>PHP 28,000 locally made bins</strong> + <strong>PHP 32,000 workshops &amp; hauling</strong>. Both agree!
+                </div>
+                <div class="chat-msg">
+                  <div class="chat-sender is-lead">Ivy (Final Schedule)</div>
+                  Wed 3:00 PM drafts → Thu morning peer review &amp; formatting → Fri noon final submission.
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 10,
+        part: 4,
+        tag: `Stimulus 10 · Items 34–38`,
+        title: `The Online Safety Report`,
+        subtitle: `10-Page Report & 10-Min Seminar · “Cybersecurity & Data Privacy for Remote Workers”`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="dossier-meta" style="margin-bottom:var(--space-sm);">Project Roster &amp; Distinct Capabilities (2-Week Timeline)</div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm);margin-bottom:var(--space-sm);">
+                <div style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-top:3px solid var(--data-1);padding:var(--space-sm);border-radius:var(--rounded);">
+                  <div style="font-weight:700;font-size:0.84rem;">Alex</div>
+                  <div style="font-size:0.78rem;color:var(--on-surface-variant);">Research, data gathering &amp; fact-checking</div>
+                </div>
+                <div style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-top:3px solid var(--data-2);padding:var(--space-sm);border-radius:var(--rounded);">
+                  <div style="font-weight:700;font-size:0.84rem;">Bea</div>
+                  <div style="font-size:0.78rem;color:var(--on-surface-variant);">Graphic design, layout &amp; visual communication</div>
+                </div>
+                <div style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-top:3px solid var(--data-3);padding:var(--space-sm);border-radius:var(--rounded);">
+                  <div style="font-weight:700;font-size:0.84rem;">Carlo</div>
+                  <div style="font-size:0.78rem;color:var(--on-surface-variant);">Charismatic public speaking &amp; oral delivery</div>
+                </div>
+                <div style="background:var(--surface-container-low);border:1px solid var(--outline-variant);border-top:3px solid var(--data-4);padding:var(--space-sm);border-radius:var(--rounded);">
+                  <div style="font-weight:700;font-size:0.84rem;">You (Lead Writer)</div>
+                  <div style="font-size:0.78rem;color:var(--on-surface-variant);">Synthesizing ideas, narrative structure &amp; technical writing</div>
+                </div>
+              </div>
+              <div class="aside-box" style="border-radius:var(--rounded);font-size:0.81rem;">
+                <strong>Target Audience:</strong> Busy corporate professionals with strict schedules at a regional corporate seminar.
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 11,
+        part: 5,
+        tag: `Stimulus 11 · Items 39–43`,
+        title: `AgriLink Farm-to-Market Delivery Service`,
+        subtitle: `AgriLink Davao · Dual-Audience Pitch (Commercial Investors & Cooperative Farmers)`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Verified Operational Impact (Before vs. AgriLink)</div>
+              <svg class="scene-svg" viewBox="0 0 420 155" style="margin-bottom:var(--space-sm);" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="155" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+                <!-- Left Chart: Transit Time -->
+                <text x="105" y="22" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-surface)">TRANSIT TIME (HOURS)</text>
+                <rect x="52" y="38" width="38" height="80" fill="var(--data-context)"/>
+                <text x="71" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-surface-variant)">48h</text>
+                <text x="71" y="133" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Before</text>
+                <rect x="112" y="78" width="38" height="40" fill="var(--data-1)"/>
+                <text x="131" y="74" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--data-1)">24h</text>
+                <text x="131" y="133" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="var(--data-1)">AgriLink</text>
+                <line x1="34" y1="118" x2="174" y2="118" stroke="var(--outline)" stroke-width="1.2"/>
+
+                <!-- Divider -->
+                <line x1="210" y1="16" x2="210" y2="140" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+
+                <!-- Right Chart: Spoilage Rate -->
+                <text x="315" y="22" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--on-surface)">PRODUCE SPOILAGE (%)</text>
+                <rect x="262" y="38" width="38" height="80" fill="var(--data-4)" opacity="0.55"/>
+                <text x="281" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--data-4)">18%</text>
+                <text x="281" y="133" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="var(--on-surface-variant)">Before</text>
+                <rect x="322" y="78" width="38" height="40" fill="var(--data-3)"/>
+                <text x="341" y="74" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--data-3)">9%</text>
+                <text x="341" y="133" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="var(--data-3)">AgriLink</text>
+                <line x1="244" y1="118" x2="384" y2="118" stroke="var(--outline)" stroke-width="1.2"/>
+              </svg>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xs);font-size:0.78rem;text-align:center;">
+                <div style="background:var(--surface-container);padding:var(--space-xs);border-radius:var(--rounded);"><strong>PHP 1,500/mo</strong><br><span style="color:var(--on-surface-variant);">Co-op Subscription</span></div>
+                <div style="background:var(--surface-container);padding:var(--space-xs);border-radius:var(--rounded);"><strong>5 Refrigerated Vans</strong><br><span style="color:var(--on-surface-variant);">Current Fleet</span></div>
+                <div style="background:var(--primary-container);padding:var(--space-xs);border-radius:var(--rounded);"><strong>PHP 2,000,000</strong><br><span>Ask → 500 Farmers</span></div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 12,
+        part: 5,
+        tag: `Stimulus 12 · Items 44–48`,
+        title: `Two Versions of an Internal Safety Notice`,
+        subtitle: `Davao Distribution Warehouse · Upcoming DOLE Statutory Safety Audit`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="compare-grid" style="margin-bottom:var(--space-md);">
+                <div class="notice-box is-weak">
+                  <div class="dossier-meta" style="color:var(--error);margin-bottom:var(--space-xs);">Version A (Draft)</div>
+                  <p style="margin:0 0 var(--space-xs) 0;"><strong>Subject:</strong> SAFETY AUDIT!!! READ NOW</p>
+                  <p style="margin:0;font-style:italic;">“Hey team, so there’s gonna be an audit sometime next week I think, DOLE inspectors will check stuff. Make sure everything is okay or we’re in BIG trouble. Thanks.”</p>
+                </div>
+                <div class="notice-box is-strong">
+                  <div class="dossier-meta" style="color:var(--positive);margin-bottom:var(--space-xs);">Version B (Revised)</div>
+                  <p style="margin:0 0 var(--space-xs) 0;"><strong>Subject:</strong> DOLE Safety Audit on 9 Dec – Action Items Required by 7 Dec</p>
+                  <p style="margin:0 0 var(--space-xs) 0;"><strong>Audit:</strong> Mon, 9 Dec 2026, 9:00 AM. Complete by Fri, 7 Dec:</p>
+                  <ol style="margin:0 0 var(--space-xs) 0;padding-left:var(--space-md);">
+                    <li>Clear aisles, loading bays &amp; fire exits;</li>
+                    <li>Verify complete PPE on all shift workers;</li>
+                    <li>Submit updated equipment logs.</li>
+                  </ol>
+                  <div style="font-size:0.74rem;color:var(--on-surface-variant);">Signed: Engr. Paolo Reyes · Attached: Floor Map</div>
+                </div>
+              </div>
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Attached Visual Aid — Warehouse Floor Compliance Map</div>
+              <svg class="scene-svg" viewBox="0 0 440 130" aria-hidden="true">
+                <rect x="4" y="4" width="432" height="122" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <!-- Loading Bays -->
+                <rect x="16" y="16" width="84" height="38" fill="var(--map-bay-slate)" stroke="var(--outline-variant)"/>
+                <text x="58" y="38" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">BAY 1</text>
+                <rect x="16" y="76" width="84" height="38" fill="var(--map-bay-slate)" stroke="var(--outline-variant)"/>
+                <text x="58" y="98" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="var(--on-surface)">BAY 2</text>
+                <!-- Green Primary Aisles -->
+                <rect x="118" y="48" width="244" height="28" fill="var(--positive-bg)" stroke="var(--map-aisle-green)" stroke-width="1.8"/>
+                <text x="240" y="65" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" font-weight="700" fill="var(--map-aisle-green)">PRIMARY AISLE (KEEP CLEAR · GREEN)</text>
+                <!-- Storage Racks -->
+                <rect x="130" y="16" width="100" height="24" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <rect x="248" y="16" width="100" height="24" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <rect x="130" y="84" width="100" height="28" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <rect x="248" y="84" width="100" height="28" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+                <!-- Red Fire Exits -->
+                <rect x="378" y="14" width="46" height="28" rx="2" fill="var(--map-exit-red)"/>
+                <text x="401" y="31" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="var(--on-error)">EXIT 1</text>
+                <rect x="378" y="86" width="46" height="28" rx="2" fill="var(--map-exit-red)"/>
+                <text x="401" y="103" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8.5" font-weight="700" fill="var(--on-error)">EXIT 2</text>
+              </svg>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 13,
+        part: 5,
+        tag: `Stimulus 13 · Items 49–52`,
+        title: `The New Employee Orientation Handout`,
+        subtitle: `Human Resources Department · Davao City Corporate Enterprise`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Raw Unformatted Source Draft</div>
+              <div style="background:var(--error-bg);border:1px solid var(--error-border);border-radius:var(--rounded);padding:var(--space-sm);font-family:var(--font-label);font-size:0.78rem;line-height:1.5;margin-bottom:var(--space-md);">
+                “WELCOME TO OUR NEW EMPLOYEE ORIENTATION we will start at 8 AM at Conference Room B on Monday bring valid ID TIN number and 2x2 photo you will meet the HR head the IT head and the finance head then there will be a tour of the building lunch will be provided finish by 3PM please arrive on time”
+              </div>
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Target Document Zones for Restructuring</div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xs);font-size:0.78rem;">
+                <div style="background:var(--surface-container);padding:var(--space-sm);border-radius:var(--rounded);border-top:2px solid var(--secondary);">
+                  <strong>1. Header &amp; Logistics</strong><br>Title, Monday, 8:00 AM–3:00 PM, Room B
+                </div>
+                <div style="background:var(--surface-container);padding:var(--space-sm);border-radius:var(--rounded);border-top:2px solid var(--secondary);">
+                  <strong>2. Required Items</strong><br>Valid ID, TIN number, 2x2 photo
+                </div>
+                <div style="background:var(--surface-container);padding:var(--space-sm);border-radius:var(--rounded);border-top:2px solid var(--secondary);">
+                  <strong>3. Agenda &amp; Prose</strong><br>Meet heads, building tour, lunch, wrap-up
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 14,
+        part: 5,
+        tag: `Stimulus 14 · Items 53–56`,
+        title: `Comparative Evaluation of Presentation Slides`,
+        subtitle: `Executive Management Review · Q3 Customer Satisfaction Summary`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="compare-grid">
+                <div>
+                  <div class="dossier-meta" style="color:var(--error);margin-bottom:var(--space-xs);">Slide 1 (Original Design)</div>
+                  <div class="slide-canvas">
+                    <div class="slide-bad-title">QUARTERLY CUSTOMER SATISFACTION RESULTS FOR THE THIRD QUARTER OF THIS YEAR</div>
+                    <div class="slide-bad-body">
+                      IN THE THIRD QUARTER, OUR <strong>CUSTOMER SATISFACTION</strong> SCORE WAS <u>4.2 OUT OF 5</u>, WHICH IS HIGHER THAN THE 3.9 OF THE <em>SECOND QUARTER</em>, AND THIS IS BECAUSE OF FASTER REPLIES AND FRIENDLIER AGENTS WHO ANSWERED SUPPORT TICKETS MORE PROMPTLY...
+                    </div>
+                  </div>
+                  <div style="font-size:0.75rem;color:var(--on-surface-variant);margin-top:var(--space-xs);">14pt red script · 10pt light-yellow ALL-CAPS on white · arbitrary bold/underline/italics.</div>
+                </div>
+                <div>
+                  <div class="dossier-meta" style="color:var(--positive);margin-bottom:var(--space-xs);">Slide 2 (Revised Design)</div>
+                  <div class="slide-canvas">
+                    <div class="slide-good-title">Customer Satisfaction Rose to 4.2 / 5 in Q3</div>
+                    <ul class="slide-good-bullets">
+                      <li><strong>Overall Score:</strong> Increased from 3.9 to 4.2 out of 5.0</li>
+                      <li><strong>Response Speed:</strong> Avg handling time cut from 6 to 3 mins</li>
+                      <li><strong>Primary Driver:</strong> Commendations for polite, helpful agents</li>
+                    </ul>
+                  </div>
+                  <div style="font-size:0.75rem;color:var(--on-surface-variant);margin-top:var(--space-xs);">32pt navy sans-serif headline · 24pt dark gray bullets · high-contrast white ground.</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 15,
+        part: 6,
+        tag: `Stimulus 15 · Items 57–60`,
+        title: `Kaye’s Work Immersion Performance Review`,
+        subtitle: `Grade 11 Student · Commercial Bank Practicum, Davao City · 4-Point Scale`,
+        renderVisual: function () {
+          return `
+            <div class="mockup-frame">
+              <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Performance Evaluation Matrix (1 = Needs Improvement · 4 = Exemplary)</div>
+              <table class="dossier-table" style="margin-bottom:var(--space-md);">
+                <thead>
+                  <tr><th>Communication Competency</th><th class="num-col">Self</th><th>Supervisor’s Observational Comment</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Writing Clear Business Emails</strong></td>
+                    <td class="num-col"><span style="color:var(--tertiary);">4</span></td>
+                    <td>“Technically accurate, but core requests are often buried in the third paragraph rather than stated upfront.”</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Speaking in Dept. Meetings</strong></td>
+                    <td class="num-col">2</td>
+                    <td>“Speaking voice is quite soft, but contributions are thoughtful and valuable when she shares them.”</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Active Listening &amp; Inquiring</strong></td>
+                    <td class="num-col">3</td>
+                    <td>“Consistently asks insightful, relevant questions but occasionally interrupts colleagues before they finish.”</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Collaborating in Team Tasks</strong></td>
+                    <td class="num-col"><span style="color:var(--positive);">4</span></td>
+                    <td>“Extremely reliable, consistently meets project deadlines, and proactively supports teammates.”</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Receiving &amp; Applying Feedback</strong></td>
+                    <td class="num-col">2</td>
+                    <td>“Tends to become visibly defensive initially, though she ultimately applies constructive suggestions thoroughly.”</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="aside-box" style="border-radius:var(--rounded);">
+                <div class="dossier-meta" style="margin-bottom:var(--space-xs);">Kaye’s Written Reflection</div>
+                <p style="margin:0;font-style:italic;font-size:0.84rem;">
+                  “I believe I am fully ready for a full-time corporate role immediately after completing Grade 12 because I earned high ratings in email correspondence and teamwork. To overcome my meeting hesitations, I plan to join an evening competitive debate club.”
+                </p>
+              </div>
+            </div>
+          `;
+        }
+      }
+    ];
+
+    const ITEMS = [
+      // PART I — Stimulus 1 (1–3)
+      {
+        id: 1, part: 1, stimulus: 1, key: `D`,
+        stem: `Which statement best identifies the main content of the memo?`,
+        options: {
+          A: `New staff will be hired to operate the scanners.`,
+          B: `Fingerprints are required, but logbooks stay as a backup.`,
+          C: `The Plant gates will be upgraded and salaries released earlier.`,
+          D: `Fingerprint scanners replace manual logbooks starting December 1.`
+        },
+        competency: `Identifying Core Operational Messages`,
+        rationale: `The opening sentence states the exact operational directive: starting December 1, all employees must use fingerprint scanners at Gate 2, and manual logbooks will no longer be accepted.`,
+        distractors: `Options A and C invent facts not in the memo (no hiring or physical gate upgrades are mentioned; only payroll error reduction and faster salary release). Option B directly contradicts “Manual logbooks will no longer be accepted.”`
+      },
+      {
+        id: 2, part: 1, stimulus: 1, key: `C`,
+        stem: `Which statement best describes how the memo is organized?`,
+        options: {
+          A: `Header, change, and steps, but no reason.`,
+          B: `Steps first, then a story about payroll errors.`,
+          C: `Header, change, reason, steps, then closing.`,
+          D: `A long greeting, a poem, and no instructions.`
+        },
+        competency: `Analyzing Organizational Memo Structure`,
+        rationale: `The memo follows the standard deductive workplace sequence: Header block (TO, FROM, DATE, SUBJECT) → the operational change (Dec 1 scanner rollout) → the rationale (“Why the change?”) → actionable instructions (“What you need to do”) → courteous closing with a contact line (Local 114).`,
+        distractors: `Option A overlooks the explicit “Why the change?” section. Options B and D misrepresent both the order and the genre of a formal business memorandum.`
+      },
+      {
+        id: 3, part: 1, stimulus: 1, key: `C`,
+        stem: `Which statement best describes the language of the memo?`,
+        options: {
+          A: `Informal and direct, but full of jargon.`,
+          B: `Formal, with long, poetic sentences.`,
+          C: `Formal and direct, in plain words.`,
+          D: `Informal, with slang and emojis.`
+        },
+        competency: `Evaluating Professional Register & Plain Language`,
+        rationale: `Ms. Ramos uses a respectful, official register (“Please call Local 114 for questions. Thank you for your cooperation.”) paired with crisp, plain sentences accessible to all plant employees.`,
+        distractors: `There is no technical jargon, slang, emoji, or poetic ornamentation—clarity for every plant worker is prioritized.`
+      },
+
+      // Stimulus 2 (4–6)
+      {
+        id: 4, part: 1, stimulus: 2, key: `D`,
+        stem: `Is Marco's language appropriate for his audience?`,
+        options: {
+          A: `No, it should be more formal.`,
+          B: `No, it should be more technical.`,
+          C: `Yes, it is meant for the customers.`,
+          D: `Yes, it is casual and direct for his team.`
+        },
+        competency: `Audience Adaptation in Oral Briefings`,
+        rationale: `Marco is addressing 20 customer service agents standing around a work pod minutes before shift start. A supportive, conversational, and direct register (“Okay, team, quick one… We’ve got this.”) builds rapport and urgency simultaneously.`,
+        distractors: `Excessive formality (A) or technical jargon (B) would waste scarce pre-shift minutes; Option C misidentifies the audience (the message is for agents, not customers).`
+      },
+      {
+        id: 5, part: 1, stimulus: 2, key: `A`,
+        stem: `Which statement best explains how Marco's message achieves its main purpose?`,
+        options: {
+          A: `It gives a warning then provides practical steps on what to do.`,
+          B: `It warns agents about a typhoon in Cebu.`,
+          C: `It urges agents to work faster at all costs.`,
+          D: `It lists the attendance rules before the steps.`
+        },
+        competency: `Rhetorical Sequencing in Operational Briefings`,
+        rationale: `Marco opens with situational awareness (a typhoon signal in Cebu bringing stressed, stranded callers) and immediately translates that warning into concrete behavioral steps: be patient, “pause, acknowledge, then solve,” raise a hand for support, and target under 7 minutes AHT.`,
+        distractors: `Option B captures only the opening warning without the action plan; Option C contradicts “Be patient with them”; Option D invents attendance rules.`
+      },
+      {
+        id: 6, part: 1, stimulus: 2, key: `D`,
+        stem: `Which feature of the communication context best explains why Marco speaks briefly and in an upbeat way?`,
+        options: {
+          A: `He is brief only to save company time.`,
+          B: `The agents are in a formal executive boardroom.`,
+          C: `Cebu is far from Davao, so the situation is not serious.`,
+          D: `The shift is starting immediately and incoming calls will be stressful.`
+        },
+        competency: `Connecting Tone to Situational Urgency`,
+        rationale: `With only 15 minutes before log-in (9:45 PM) and high-stress crisis calls expected, Marco must deliver key instructions rapidly while energizing morale (“We’ve got this. Let’s go!”).`,
+        distractors: `Options B and C contradict the setting and stakes described in the stimulus; Option A misses the emotional regulation purpose of the upbeat tone.`
+      },
+
+      // Stimulus 3 (7–9)
+      {
+        id: 7, part: 1, stimulus: 3, key: `A`,
+        stem: `Why does the poster show only four short steps with visual icons instead of detailed health guidelines?`,
+        options: {
+          A: `Staff need quick, actionable instructions during a busy food service shift.`,
+          B: `The restaurant needs to save printing costs.`,
+          C: `Customers read it while waiting for their food orders.`,
+          D: `The detailed steps are reserved only for sanitary inspectors.`
+        },
+        competency: `Designing Visuals for High-Speed Operations`,
+        rationale: `Placed beside a commercial kitchen sink where cooks and dishwashers—several reading English as a second language—work at high speed, four icon-backed steps ensure immediate comprehension and compliance without slowing prep work.`,
+        distractors: `Printing cost (B), customer wait-time reading (C), and restricting details to inspectors (D) fail to account for the physical placement and ESL kitchen workforce context.`
+      },
+      {
+        id: 8, part: 1, stimulus: 3, key: `D`,
+        stem: `How does the poster’s structure serve its purpose?`,
+        options: {
+          A: `The order of information is random to keep readers curious.`,
+          B: `The icons come first primarily to entertain the kitchen staff.`,
+          C: `The title attracts, icons guide, and the note decorates the background.`,
+          D: `The title attracts attention, icons provide immediate guidance, and the legal note adds authority.`
+        },
+        competency: `Visual Hierarchy & Regulatory Signage Design`,
+        rationale: `Each zone serves a distinct communicative function: the high-contrast red title hooks attention, the four numbered icons guide sequential handwashing, and the City Health Ordinance No. 204 note establishes mandatory compliance.`,
+        distractors: `The sequence is strictly chronological (not random, A), functional (not entertaining, B), and legally binding (not decorative, C).`
+      },
+      {
+        id: 9, part: 1, stimulus: 3, key: `A`,
+        stem: `Which feature of the language best shows the influence of the poster’s practical context?`,
+        options: {
+          A: `Short imperative commands can be read and applied at a glance.`,
+          B: `Long sentences provide inspectors with exhaustive regulatory details.`,
+          C: `Short commands show that kitchen staff cannot be trusted.`,
+          D: `Short commands are readable but appear overly informal.`
+        },
+        competency: `Syntactic Economy in Instructional Signage`,
+        rationale: `Imperative verbs (“Wet,” “Scrub,” “Rinse,” “Dry”) remove grammatical overhead so workers mid-shift—including ESL readers—can execute the exact 20-second hygiene sequence effortlessly.`,
+        distractors: `Imperatives in safety signage are standard ergonomic design for rapid action, not a sign of distrust (C) or inappropriate informality (D).`
+      },
+
+      // PART II — Stimulus 4 (10–12)
+      {
+        id: 10, part: 2, stimulus: 4, key: `C`,
+        stem: `Which sentence is most appropriate for the formal email to Mr. Dela Cruz?`,
+        options: {
+          A: `"Hey sir, sorry po, late tayo ng two days."`,
+          B: `"The delay is the port's fault, so stop asking."`,
+          C: `"Thank you for your patience. Port delays have moved your installation date to December 8."`,
+          D: `"Please be informed that the consignment is undergoing processing as of the moment."`
+        },
+        competency: `Formal External Client Correspondence`,
+        rationale: `Option C opens politely, gives an honest, concrete reason (port delays), and supplies the exact rescheduled date (December 8) in clear, respectful business English.`,
+        distractors: `Option A uses overly casual code-switching (“Hey sir… late tayo”); Option B is hostile and defensive; Option D relies on stiff, vague bureaucratese (“consignment is undergoing processing”) without answering the client’s question.`
+      },
+      {
+        id: 11, part: 2, stimulus: 4, key: `B`,
+        stem: `Which message is most appropriate for the internal team chat with your technician co-worker Jun?`,
+        options: {
+          A: `"Jun, you tell the client; I am tired of this."`,
+          B: `"Hi Jun, parts are 2 days late. Install is now Dec 8."`,
+          C: `"Hi Jun, parts are late. Please check the schedule."`,
+          D: `"Dear Mr. Jun, kindly be advised of an unforeseen delay."`
+        },
+        competency: `Internal Peer-to-Peer Digital Chat Register`,
+        rationale: `Team chat calls for friendly, concise, and actionable updates. Option B delivers both critical operational facts—the 2-day delay and the new December 8 install date—in 11 clear words.`,
+        distractors: `Option A passes responsibility unprofessionally; Option C omits the new date, creating unnecessary follow-up; Option D uses stiff letter salutations (“Dear Mr. Jun, kindly be advised”) mismatched to instant messaging.`
+      },
+      {
+        id: 12, part: 2, stimulus: 4, key: `C`,
+        stem: `Which announcement is most appropriate for the company’s public Facebook advisory page?`,
+        options: {
+          A: `"OMG guys, parts are late AGAIN! Bear with us, bes!"`,
+          B: `"Some installs are delayed. Clients must wait for our call."`,
+          C: `"Some installations are delayed by two days due to port congestion. Thank you for your patience."`,
+          D: `"All installation services are hereby temporarily suspended indefinitely."`
+        },
+        competency: `Public-Facing Social Media Advisory Tone`,
+        rationale: `A regional public advisory must maintain brand credibility, reassure customers, and explain the scope accurately (“Some installations,” “two days,” “port congestion”) without causing unnecessary alarm.`,
+        distractors: `Option A is unprofessional slang; Option B sounds curt and unhelpful; Option D falsely exaggerates a 2-day delay into an “indefinite suspension,” risking panic and lost trust.`
+      },
+
+      // Stimulus 5 (13–15)
+      {
+        id: 13, part: 2, stimulus: 5, key: `B`,
+        stem: `Which opening line sets the most empathetic and professional tone for Kyle’s reply?`,
+        options: {
+          A: `"Your order is late, and we were busy."`,
+          B: `"I am sorry for the delay and for our missed calls."`,
+          C: `"We understand, but shipment delays are completely normal in December."`,
+          D: `"You should have read our delivery terms before getting angry."`
+        },
+        competency: `Complaint De-Escalation & Service Ownership`,
+        rationale: `Rhea is frustrated both by the 10-day delay and unanswered calls. Promptly apologizing for both specific service failures validates her experience and lowers defensiveness immediately.`,
+        distractors: `Option A makes excuses; Option C minimizes the customer’s frustration (“completely normal”); Option D blames the customer, escalating conflict.`
+      },
+      {
+        id: 14, part: 2, stimulus: 5, key: `D`,
+        stem: `Which statement presents the resolution options in the calmest, clearest, and most helpful tone?`,
+        options: {
+          A: `"It arrives December 4. No more complaints, please."`,
+          B: `"It arrives December 4. The external supplier is entirely to blame."`,
+          C: `"It arrives December 4. We can refund your money if you insist."`,
+          D: `"It arrives December 4. You may either receive a full refund or a free protective sleeve upon delivery."`
+        },
+        competency: `Formulating Neutral, Empowering Resolution Options`,
+        rationale: `Option D states the verified arrival date (December 4) and neutrally presents both company-approved remedies (full refund or complimentary protective sleeve), restoring the customer’s sense of control.`,
+        distractors: `Option A silences the customer; Option B shifts blame instead of solving; Option C uses begrudging phrasing (“if you insist”).`
+      },
+      {
+        id: 15, part: 2, stimulus: 5, key: `C`,
+        stem: `Which closing sentence is most appropriate for Kyle’s customer support email?`,
+        options: {
+          A: `"We hope you will forgive the delay. - Kyle"`,
+          B: `"Please do not call our hotline again. We will email you."`,
+          C: `"Thank you for your patience. Please reply to this email if you need further assistance."`,
+          D: `"Many customers have waited longer than this. Regards, Kyle."`
+        },
+        competency: `Professional Customer Support Closings`,
+        rationale: `Ending with gratitude and a clear, accessible channel for follow-up (“Please reply to this email if you need further assistance”) rebuilds reliability after missed phone calls.`,
+        distractors: `Option A sounds overly personal/pleading; Option B shuts down customer contact; Option D invalidates the customer’s frustration by comparing her to others.`
+      },
+
+      // Stimulus 6 (16–18)
+      {
+        id: 16, part: 2, stimulus: 6, key: `A`,
+        stem: `Which sequence organizes the email in the most logical, professional structure?`,
+        options: {
+          A: `(2), (3), (1), (6), (4), (5)`,
+          B: `(3), (2), (1), (6), (4), (5)`,
+          C: `(2), (3), (4), (1), (6), (5)`,
+          D: `(2), (1), (6), (3), (4), (5)`
+        },
+        competency: `Structuring Formal Workplace Requests`,
+        rationale: `Standard business email architecture moves smoothly from Salutation (2: Dear Ms. Cruz) → Direct Core Request (3: Leave on Dec 12) → Pre-leave Mitigation (1: Finish weekly inventory report Dec 11) → Peer Coverage (6: Ana covers dispatch) → Courtesy Close (4: Thank you) → Sign-off (5: Respectfully, Jamie Lim).`,
+        distractors: `Option B places the request before the salutation; Option C places “Thank you” prematurely before the supporting plans; Option D buries the core request after logistical details.`
+      },
+      {
+        id: 17, part: 2, stimulus: 6, key: `C`,
+        stem: `Which subject line best adheres to workplace clarity and professional conventions?`,
+        options: {
+          A: `Leave Request Urgent!!! Please Read This Immediately`,
+          B: `Leave Request and Details of My Cousin's Wedding`,
+          C: `Leave Request: 12 December 2026 – Jamie Lim`,
+          D: `Leave Request for Next Month – See Attached Files`
+        },
+        competency: `Drafting Searchable, Concise Subject Lines`,
+        rationale: `Including the request type, exact date (12 December 2026), and sender’s name (Jamie Lim) allows a busy warehouse supervisor to triage, approve, and archive the record instantly.`,
+        distractors: `Option A uses alarming punctuation; Option B overshares personal event details irrelevant to scheduling; Option D is vague (“Next Month”) and cites unmentioned attachments.`
+      },
+      {
+        id: 18, part: 2, stimulus: 6, key: `D`,
+        stem: `Why do sentences (1) and (6) logically follow the core request in sentence (3)?`,
+        options: {
+          A: `They explain why the writer cannot report to work.`,
+          B: `They repeat the request so that the supervisor does not forget it.`,
+          C: `They show coverage but do not directly support the approval process.`,
+          D: `They demonstrate professional accountability by providing solutions that help the supervisor approve the request.`
+        },
+        competency: `Demonstrating Proactive Workplace Accountability`,
+        rationale: `By completing the inventory report ahead of time (1) and securing Ana’s agreement to cover dispatch tasks (6), Jamie removes operational friction—making it easy and low-risk for Ms. Cruz to say yes.`,
+        distractors: `Sentence (3) already explains the reason (family event); (1) and (6) do not repeat the request (B) and directly facilitate approval (contradicting C).`
+      },
+
+      // PART III — Stimulus 7 (19–23)
+      {
+        id: 19, part: 3, stimulus: 7, key: `B`,
+        stem: `Dina asks Paolo: “By how much, and for which room types?” Which communication strategy is this, and what does it achieve?`,
+        options: {
+          A: `A clarifying question designed to test whether Paolo is prepared.`,
+          B: `A clarifying question that transforms a vague suggestion into a specific, actionable proposal.`,
+          C: `A leading question that subtly forces Paolo to agree with management.`,
+          D: `A rhetorical question intended to conclude the open brainstorming session.`
+        },
+        competency: `Facilitating Discussion with Clarifying Questions`,
+        rationale: `“Lower our room rates across the board” is too broad for evaluation. Dina’s targeted follow-up prompts Paolo to specify “15 percent” and “standard deluxe rooms,” giving the team concrete parameters to assess.`,
+        distractors: `The question is supportive and exploratory—not an ambush test (A), manipulative coercion (C), or a conversation-ender (D).`
+      },
+      {
+        id: 20, part: 3, stimulus: 7, key: `C`,
+        stem: `Camille first remarks: “That would cut our revenue. Your idea is wrong.” How is this feedback best evaluated?`,
+        options: {
+          A: `Constructive, because it protects the resort's profit margin.`,
+          B: `Constructive, because it is concise, candid, and direct.`,
+          C: `Ineffective, because it attacks the person and provides no constructive alternative.`,
+          D: `Ineffective, only because it was spoken publicly rather than in private.`
+        },
+        competency: `Distinguishing Constructive Critique from Personal Attacks`,
+        rationale: `While protecting margins is a valid business concern, flatly declaring “Your idea is wrong” shuts down psychological safety, personalizes disagreement, and offers no path forward.`,
+        distractors: `Valid financial concern (A) or brevity (B) does not excuse dismissive phrasing, and open critique in meetings is healthy when framed constructively (contradicting D).`
+      },
+      {
+        id: 21, part: 3, stimulus: 7, key: `B`,
+        stem: `How did Dina respond to Camille’s unconstructive criticism, and why was her facilitation effective?`,
+        options: {
+          A: `She ignored the comment entirely to prevent an argument among staff.`,
+          B: `She redirected the focus from the person to the substance of the idea and asked for reasoning.`,
+          C: `She reprimanded Camille harshly to deter similar interruptions.`,
+          D: `She redirected focus to the idea while permitting personal remarks to continue.`
+        },
+        competency: `Meeting Facilitation & Depersonalizing Conflict`,
+        rationale: `Dina calmly sets a norm (“focus on the idea rather than the person”) and invites Camille’s underlying rationale (“which specific part concerns you?”), converting friction into productive problem-solving.`,
+        distractors: `Dina neither sweeps the concern under the rug (A), shames Camille (C), nor tolerates ongoing personal attacks (D).`
+      },
+      {
+        id: 22, part: 3, stimulus: 7, key: `A`,
+        stem: `Which statement best analyzes Camille’s second comment (“I’m worried that a flat price cut... A package with free breakfast...”)?`,
+        options: {
+          A: `It presents a professional critique backed by business reasoning and offers a constructive alternative.`,
+          B: `It voices a concern with reasoning but fails to present an actionable solution.`,
+          C: `It serves merely as an apology and full concession to Paolo's initial view.`,
+          D: `It shifts the discussion entirely toward breakfast menu food costs.`
+        },
+        competency: `Formulating Reasoned Counter-Proposals`,
+        rationale: `Camille models effective collaborative critique: she apologizes briefly, explains the economic risk (eroding profit margins and base room rates), and proposes a value-add alternative (complimentary buffet breakfast package).`,
+        distractors: `She explicitly offers an actionable solution (ruling out B), does not concede to the flat discount (C), and keeps focus on room-rate positioning rather than kitchen menu costs (D).`
+      },
+      {
+        id: 23, part: 3, stimulus: 7, key: `A`,
+        stem: `Which collaborative strategy does Dina’s final summary demonstrate, and what is its primary function?`,
+        options: {
+          A: `Summarizing agreements and assigning concrete tasks with deadlines.`,
+          B: `Providing formal feedback to evaluate individual employee performance.`,
+          C: `Summarizing discussion points without establishing next steps.`,
+          D: `Asking open-ended questions to elicit previously unshared opinions.`
+        },
+        competency: `Closing Meetings with Actionable Synthesis`,
+        rationale: `Dina’s closing statement locks in group consensus (1-month weekday breakfast pilot), names the owner (Camille), and sets a clear deliverable deadline (draft offer by Friday).`,
+        distractors: `It is action-oriented closure, not an individual HR appraisal (B), an open-ended recap without owners (C), or a fresh brainstorming question (D).`
+      },
+
+      // Stimulus 8 (24–28)
+      {
+        id: 24, part: 3, stimulus: 8, key: `B`,
+        stem: `Situation: During your job interview, the branch manager explains: “Our shifts rotate on a monthly basis, and some shifts fall on weekends.” You need to clarify how your school schedule will fit. Which inquiry is most effective and professional?`,
+        options: {
+          A: `"Isn't rotating shifts unfair to working students?"`,
+          B: `"How are shifts assigned and announced across the team?"`,
+          C: `"Can I have all weekends off so I can focus on school?"`,
+          D: `"Will weekend work include overtime pay?"`
+        },
+        competency: `Professional Upward Inquiry During Onboarding`,
+        rationale: `Asking how shifts are assigned and announced gathers essential procedural information neutrally, allowing Ben to plan his immersion hours without appearing entitled or confrontational.`,
+        distractors: `Option A is accusatory; Option C makes an inflexible demand before understanding store needs; Option D pivots to pay rather than resolving school-schedule fit.`
+      },
+      {
+        id: 25, part: 3, stimulus: 8, key: `D`,
+        stem: `Situation: Your co-worker Lito dispatched an order to customer Mr. Cruz without including the mandatory signed packing list. Which feedback should you provide to Lito?`,
+        options: {
+          A: `"Lito, you are careless. Be more careful next time."`,
+          B: `"Lito, good job today, though a packing list might possibly help."`,
+          C: `"Lito, the packing list was missing, so I will just do your job and attach it."`,
+          D: `"Lito, the packing list was missing from the Cruz order. Please make sure to attach it before dispatch next time."`
+        },
+        competency: `Objective, Behavior-Focused Peer Feedback`,
+        rationale: `Option D separates the error from Lito’s character: it states the specific factual gap (“missing from the Cruz order”) and gives clear, respectful guidance for future dispatches.`,
+        distractors: `Option A attacks Lito’s character (“careless”); Option B is overly hedged and vague about a mandatory rule; Option C is passive-aggressive (“just do your job”).`
+      },
+      {
+        id: 26, part: 3, stimulus: 8, key: `D`,
+        stem: `Situation: Your store supervisor informs you: “Your sales invoice this morning had two computation errors.” Which response is most professional?`,
+        options: {
+          A: `"I understand, sir. I will be more careful."`,
+          B: `"The POS system had wrong prices loaded, sir. It was not my fault."`,
+          C: `"Other staff members also make computation mistakes, sir. Please check theirs too."`,
+          D: `"Thank you for catching that, sir. May I see the specific errors so I can correct them and adjust my entries?"`
+        },
+        competency: `Constructive Reception of Supervisory Critique`,
+        rationale: `Option D models high accountability: thanking the supervisor, requesting the exact error details, and taking immediate ownership to fix and learn from the mistake.`,
+        distractors: `Option A is polite but passive (doesn’t fix the erroneous invoice); Options B and C deflect blame onto systems or coworkers.`
+      },
+      {
+        id: 27, part: 3, stimulus: 8, key: `A`,
+        stem: `Situation: You are negotiating with a cement distributor. You want a 10% volume discount on a 200-bag purchase, but the supplier offers only 3%. Which response best moves the commercial negotiation forward collaboratively?`,
+        options: {
+          A: `"We can increase our order to 300 bags if you can offer a 7 percent volume discount."`,
+          B: `"Three percent is not enough. Can you give more?"`,
+          C: `"We will accept the three percent, but we expect a higher discount later."`,
+          D: `"Three percent is far too low. We are walking away from this deal."`
+        },
+        competency: `Integrative Bargaining & Mutual Trade-Offs`,
+        rationale: `Option A applies principled negotiation: rather than arguing over a fixed pie, Ben creates mutual value—offering higher guaranteed volume (300 bags) in exchange for a realistic middle-ground discount (7%).`,
+        distractors: `Option B pushes without offering value; Option C surrenders leverage on vague future hopes; Option D terminates a salvageable negotiation prematurely.`
+      },
+      {
+        id: 28, part: 3, stimulus: 8, key: `D`,
+        stem: `Situation: During a team briefing, your colleague Mia proposes introducing an automated digital delivery-tracking app. You have reservations regarding its implementation. Which question is most constructive?`,
+        options: {
+          A: `"That delivery tracker is way too expensive for our branch."`,
+          B: `"What are the key features of the proposed system?"`,
+          C: `"Would that app really answer all customer delivery complaints?"`,
+          D: `"What are the projected setup costs, and how specifically will it reduce customer delivery complaints?"`
+        },
+        competency: `Probing Operational Proposals Constructively`,
+        rationale: `Option D translates reservations into two objective feasibility criteria—setup cost and measurable customer impact—inviting Mia to substantiate her proposal with evidence.`,
+        distractors: `Option A dismisses the idea prematurely without numbers; Option B misses the reservation entirely; Option C uses a skeptical rhetorical tone.`
+      },
+
+      // PART IV — Stimulus 9 (29–33)
+      {
+        id: 29, part: 4, stimulus: 9, key: `D`,
+        stem: `At the start of the project chat, how did Ivy organize the group’s workload?`,
+        options: {
+          A: `Dividing the sections equally while ignoring individual capabilities.`,
+          B: `Appointing herself as sole decision-maker for all content.`,
+          C: `Requiring all five members to write every section together in real time.`,
+          D: `Aligning specific section assignments with each member's recognized strengths.`
+        },
+        competency: `Strength-Based Team Task Allocation`,
+        rationale: `Ivy explicitly pairs roles with proven competencies: Ramon handles waste data, Noel drafts the expense sheet, Tess manages graphic layout, and Ivy handles narrative rationale and integration.`,
+        distractors: `She neither ignores capabilities (A), dictates all content alone (B), nor forces inefficient synchronous drafting of every section (C).`
+      },
+      {
+        id: 30, part: 4, stimulus: 9, key: `B`,
+        stem: `Which collaborative strategy does Ramon’s message show?`,
+        options: {
+          A: `Keeping his research private until the complete proposal is approved.`,
+          B: `Depositing source data in a shared team repository ahead of the agreed deadline.`,
+          C: `Waiting for specific member requests before compiling the required data.`,
+          D: `Sending the waste statistics exclusively to Tess via direct message.`
+        },
+        competency: `Transparent Asset Sharing in Cloud Workflows`,
+        rationale: `Ramon commits to uploading Davao City solid waste figures and barangay charts to the shared Drafts/Data folder by Wednesday 12:00 PM—three hours before the 3:00 PM draft deadline so peers can cite accurate numbers.`,
+        distractors: `Hoarding data (A), waiting passively (C), or siloed DMs (D) would block Noel’s budgeting and Ivy’s rationale.`
+      },
+      {
+        id: 31, part: 4, stimulus: 9, key: `A`,
+        stem: `Which collaborative strategy does Tess’s message show?`,
+        options: {
+          A: `Establishing a standardized document format so that disparate sections integrate cleanly.`,
+          B: `Criticizing Ramon's design preferences to enforce her personal style.`,
+          C: `Mandating an identical submission time for all project members.`,
+          D: `Delegating her graphic layout responsibilities back to Ramon.`
+        },
+        competency: `Collaborative Quality Control via Templates`,
+        rationale: `By pre-configuring fonts, margins, and heading styles in a shared template before teammates write, Tess eliminates last-minute formatting clashes when merging multi-author drafts on Thursday.`,
+        distractors: `Her message is proactive and supportive—no criticism (B), deadline shifting (C), or role dumping (D) occurs.`
+      },
+      {
+        id: 32, part: 4, stimulus: 9, key: `C`,
+        stem: `How did the group settle the operational disagreement regarding the bin allocation budget?`,
+        options: {
+          A: `The project leader unilaterally imposed Noel's initial recommendation.`,
+          B: `The team postponed addressing the budget conflict until after submission.`,
+          C: `The members integrated valid concerns into an agreed-upon compromise plan.`,
+          D: `The majority outvoted the minority, dismissing the opposing concern.`
+        },
+        competency: `Integrative Consensus & Resource Compromise`,
+        rationale: `Ivy validates both Noel’s PHP 60,000 cap constraint and Ramon’s durability need, proposing locally manufactured durable bins at PHP 28,000 so PHP 32,000 remains for workshops and hauling—earning explicit buy-in from both.`,
+        distractors: `No unilateral imposition (A), postponement (B), or majority dismissal (D) occurred.`
+      },
+      {
+        id: 33, part: 4, stimulus: 9, key: `B`,
+        stem: `Which feature of Ivy’s project timeline best supports high quality and mutual accountability?`,
+        options: {
+          A: `Establishing only a single final submission deadline on Friday.`,
+          B: `Establishing interim draft deadlines paired with a structured group review phase.`,
+          C: `Establishing a final deadline with an optional post-submission review.`,
+          D: `Imposing draft deadlines exclusively on the content writers.`
+        },
+        competency: `Milestone Scheduling & Peer Review Gates`,
+        rationale: `Setting Wednesday 3:00 PM for section drafts and Thursday morning for peer review and formatting before Friday noon creates an early buffer to catch budget, data, and coherence issues.`,
+        distractors: `A single Friday deadline (A) invites last-minute bottlenecks; post-submission review (C) cannot fix a submitted grant; excluding non-writers (D) breaks integration.`
+      },
+
+      // Stimulus 10 (34–38)
+      {
+        id: 34, part: 4, stimulus: 10, key: `A`,
+        stem: `At the project kickoff meeting, which action best leverages the collective talents of the group?`,
+        options: {
+          A: `Assigning dedicated responsibilities based on individual strengths and setting collaborative milestone dates.`,
+          B: `Having all four members research the same cybersecurity articles simultaneously.`,
+          C: `Drawing task assignments randomly from a box to ensure strict fairness.`,
+          D: `Writing the entire report yourself while assigning other members to merely read it.`
+        },
+        competency: `Kickoff Planning & Role Specialization`,
+        rationale: `With clear strengths—Alex (research), Bea (visual layout), Carlo (speaking), and You (synthesis/writing)—matching tasks to strengths and anchoring them with shared milestones maximizes quality within two weeks.`,
+        distractors: `Duplicating research (B) wastes effort; random draws (C) squander expertise; doing everything alone (D) destroys teamwork.`
+      },
+      {
+        id: 35, part: 4, stimulus: 10, key: `B`,
+        stem: `Carlo’s speaking script and slide outline are due in two days, but he has not yet started drafting them. What is the most collaborative course of action?`,
+        options: {
+          A: `Report Carlo immediately to the teacher to compel him to start working.`,
+          B: `Inquire about the obstacles he is facing, agree on practical peer support, and set a realistic revised check-in date.`,
+          C: `Write Carlo’s speaking script yourself without informing the rest of the team.`,
+          D: `Issue a group warning to Carlo stating that he will be replaced if he does not deliver.`
+        },
+        competency: `Constructive Peer Accountability & Support`,
+        rationale: `With two days still available, diagnosing root blockers (e.g., unclear bullet points from the report) and setting a firm check-in resolves the bottleneck while preserving team trust.`,
+        distractors: `Immediate escalation (A) and ultimatums (D) escalate conflict prematurely; secretly writing his script (C) violates transparency and leaves Carlo unprepared to speak.`
+      },
+      {
+        id: 36, part: 4, stimulus: 10, key: `C`,
+        stem: `Alex insists that every presentation slide should be filled with complete research paragraphs, whereas Bea argues for minimal text and prominent visual diagrams. How should the team resolve this design conflict?`,
+        options: {
+          A: `Allow the team leader to choose the option that takes less preparation time.`,
+          B: `Adopt Bea's visual approach completely and require Alex to discard his research findings.`,
+          C: `Place key findings and high-impact visual summaries on the slides, placing extensive data in an appendix or handout.`,
+          D: `Prioritize dense research text on every slide because technical depth is the sole determinant of quality.`
+        },
+        competency: `Balancing Visual Clarity with Analytical Depth`,
+        rationale: `Corporate executives need scannable slides during a 10-minute talk, yet also value rigorous evidence. Combining Bea’s visual summaries on-screen with Alex’s detailed data in a handout/appendix honors both priorities.`,
+        distractors: `Choosing by speed (A), discarding research (B), or cramming paragraphs onto slides (D) undermines either rigor or audience attention.`
+      },
+      {
+        id: 37, part: 4, stimulus: 10, key: `A`,
+        stem: `When the individual written sections are compiled, the draft exhibits inconsistent fonts, conflicting heading styles, and contrasting writing tones. What should the group do?`,
+        options: {
+          A: `Establish a unified style guide and collaboratively edit the text for structural and tonal coherence.`,
+          B: `Direct one member to discard the submitted work and rewrite the entire report from scratch alone.`,
+          C: `Retain each author’s distinct fonts and formatting to showcase individual creativity.`,
+          D: `Print and bind each member's section as separate, unmerged documents.`
+        },
+        competency: `Establishing Multi-Author Document Coherence`,
+        rationale: `A unified style guide harmonizes typography and heading hierarchy while collaborative editing smooths transitions and tone so the 10-page report reads with one authoritative voice.`,
+        distractors: `Discarding work (B) wastes team effort; keeping mismatched styles (C) or unmerged sections (D) signals unprofessional disorganization to corporate seminar attendees.`
+      },
+      {
+        id: 38, part: 4, stimulus: 10, key: `C`,
+        stem: `Following the completion of the corporate seminar, which practice will most effectively enhance the team's future collaborative projects?`,
+        options: {
+          A: `Congratulate one another and immediately disband the group without further discussion.`,
+          B: `Identify which team member committed the most errors during the presentation.`,
+          C: `Conduct a structured debriefing meeting to review successes, examine friction points, and document improvements.`,
+          D: `Have the team leader draft an evaluation report independently without input from the members.`
+        },
+        competency: `Continuous Improvement via Structured Debriefs`,
+        rationale: `A structured retrospective captures lessons learned across all members—celebrating wins, diagnosing workflow friction objectively, and recording repeatable practices for future projects.`,
+        distractors: `Disbanding silently (A) forfeits institutional learning; finger-pointing (B) erodes morale; solo leader reviews (D) miss frontline team perspectives.`
+      },
+
+      // PART V — Stimulus 11 (39–43)
+      {
+        id: 39, part: 5, stimulus: 11, key: `D`,
+        stem: `Which slide title is most compelling, professional, and content-driven for the opening slide of the investor pitch?`,
+        options: {
+          A: `"Our Amazing Plan: You Will Love It!"`,
+          B: `"Delivery Service Overview: Our Operations"`,
+          C: `"AgriLink Delivery: Less Spoilage, Faster Delivery"`,
+          D: `"AgriLink Logistics: Cutting Spoilage by Half with 24-Hour Farm-to-Market Transit"`
+        },
+        competency: `Crafting Outcome-Focused Investor Headlines`,
+        rationale: `Option D acts as an executive assertion: it names the enterprise and leads with its two quantified proof points—cutting spoilage by half (18% → 9%) and achieving 24-hour transit (48h → 24h).`,
+        distractors: `Option A is subjective hype; Option B is a generic label with zero value proposition; Option C states benefits vaguely without the quantitative proof investors demand.`
+      },
+      {
+        id: 40, part: 5, stimulus: 11, key: `B`,
+        stem: `Which opening sentence in a briefing letter to the local farmers' cooperative is most culturally and contextually appropriate?`,
+        options: {
+          A: `"Hi guys! New delivery na, para di sayang ang ani!!"`,
+          B: `"Good day, farmers. We deliver your produce to city markets within 24 hours to keep your harvest fresh."`,
+          C: `"Good day, farmers. Our service will make you earn more."`,
+          D: `"Our logistics initiative optimizes last-mile perishability through thermodynamic temperature control."`
+        },
+        competency: `Audience Adaptation for Grassroots Stakeholders`,
+        rationale: `Because many cooperative farmers possess limited English literacy, Option B uses respectful, plain English (“Good day, farmers”) paired with a concrete, tangible benefit (“deliver your produce… within 24 hours to keep your harvest fresh”).`,
+        distractors: `Option A is overly casual slang; Option C makes an unsubstantiated income promise without explaining how; Option D uses dense technical jargon (“thermodynamic temperature control”).`
+      },
+      {
+        id: 41, part: 5, stimulus: 11, key: `D`,
+        stem: `Which visual format would most effectively present the delivery transit time and spoilage reduction data to investors?`,
+        options: {
+          A: `A dense narrative paragraph explaining all statistical metrics in full sentences.`,
+          B: `A decorative photograph of local farmers with small numerical captions below it.`,
+          C: `A multi-layered, three-dimensional pie chart showing operational cost distributions.`,
+          D: `A clean before-and-after paired bar chart comparing transit hours and spoilage percentages.`
+        },
+        competency: `Selecting Optimal Quantitative Visualizations`,
+        rationale: `A paired before-and-after bar chart lets investors visually grasp two 50% operational reductions (48h → 24h; 18% → 9%) in under three seconds during a 5-minute venture pitch.`,
+        distractors: `Narrative paragraphs (A) and tiny captions (B) bury metrics; 3D pie charts (C) distort proportions and show cost shares rather than before/after performance gains.`
+      },
+      {
+        id: 42, part: 5, stimulus: 11, key: `A`,
+        stem: `Which bulleted text best highlights the key operational improvements for the investor pitch slide?`,
+        options: {
+          A: `Transit Time: 48 to 24 hours | Spoilage: 18% to 9%`,
+          B: `24 hours, 9% spoilage, PHP 1,500, 5 vans.`,
+          C: `Our service makes produce better and more.`,
+          D: `Delivery and spoilage improved a lot.`
+        },
+        competency: `Synthesizing Performance Metrics into Slide Bullets`,
+        rationale: `Option A shows clear baseline-to-result comparisons (48 to 24 hours and 18% to 9%), making the magnitude of improvement unmistakable at a glance.`,
+        distractors: `Option B lists isolated figures without baseline context; Options C and D rely on vague adjectives with zero data.`
+      },
+      {
+        id: 43, part: 5, stimulus: 11, key: `C`,
+        stem: `Which closing statement is most appropriate and impactful for the final call-to-action slide of the investor pitch?`,
+        options: {
+          A: `"Thank you! Please clap if you liked our presentation."`,
+          B: `"Please consider supporting our humble provincial project."`,
+          C: `"Invest PHP 2 Million to empower 500 farmers and scale cold-chain delivery across Davao."`,
+          D: `"We need PHP 2 million; other plans come later."`
+        },
+        competency: `Formulating Persuasive Investor Calls-to-Action`,
+        rationale: `Option C connects the exact capital ask (PHP 2 Million) directly to measurable scale and social impact (500 farmers across Davao), projecting executive confidence.`,
+        distractors: `Option A begs for applause; Option B is overly deferential (“humble provincial project”); Option D sounds unprepared (“other plans come later”).`
+      },
+
+      // Stimulus 12 (44–48)
+      {
+        id: 44, part: 5, stimulus: 12, key: `C`,
+        stem: `Which statement best compares the clarity and precision of Version A and Version B?`,
+        options: {
+          A: `Version A is precise; Version B is vague.`,
+          B: `Version A is simpler and more respectful.`,
+          C: `Version B is precise, clear, and actionable, whereas Version A is vague and ambiguous.`,
+          D: `Version B is precise but too formal for operational supervisors to follow.`
+        },
+        competency: `Evaluating Precision in Compliance Notices`,
+        rationale: `Version B specifies the exact agency (DOLE), date/time (Monday, 9 December 2026, 9:00 AM), preparation deadline (Friday, 7 December), and three concrete compliance tasks, whereas Version A relies on guesswork (“sometime next week I think,” “check stuff”).`,
+        distractors: `Options A and B invert the facts; Option D confuses structured clarity with excessive formality.`
+      },
+      {
+        id: 45, part: 5, stimulus: 12, key: `B`,
+        stem: `Which comparative analysis of tone between the two notices is most accurate?`,
+        options: {
+          A: `Version A sounds casual but urgent, whereas Version B sounds excessively distant.`,
+          B: `Version A sounds unprofessional and careless, whereas Version B establishes an authoritative, professional tone.`,
+          C: `Version B sounds harsh and punitive because it uses structured bullet points.`,
+          D: `Both versions project an identical level of workplace urgency.`
+        },
+        competency: `Analyzing Organizational Tone & Authority`,
+        rationale: `Version A mixes slang (“Hey team,” “stuff”), uncertainty (“I think”), and threat (“BIG trouble”), undermining credibility. Version B projects calm leadership through respectful salutation, clear deadlines, and appreciative closing.`,
+        distractors: `Numbered requirements (C) clarify expectations rather than punish; Version B’s crisp structure conveys constructive authority rather than cold distance (A).`
+      },
+      {
+        id: 46, part: 5, stimulus: 12, key: `B`,
+        stem: `Why is the structured, bulleted list in Version B more effective than a running narrative paragraph?`,
+        options: {
+          A: `It makes the email longer and look more serious.`,
+          B: `It itemizes discrete tasks so supervisors can systematically verify and check off each requirement.`,
+          C: `It separates tasks, though a continuous paragraph would have provided richer context.`,
+          D: `It makes the email visually attractive, regardless of the underlying content.`
+        },
+        competency: `Structuring Actionable Compliance Checklists`,
+        rationale: `Separating (1) clearing aisles/exits, (2) verifying PPE, and (3) submitting equipment logs lets floor supervisors turn the memo directly into an inspection checklist with zero missed items.`,
+        distractors: `Formatting serves operational verification (B), not artificial length (A) or surface aesthetics (D); a dense paragraph (C) increases the risk of overlooking one of the three mandates.`
+      },
+      {
+        id: 47, part: 5, stimulus: 12, key: `D`,
+        stem: `What is the operational effect of including the color-coded floor map attachment in Version B?`,
+        options: {
+          A: `It replaces the need for written workplace directives.`,
+          B: `It makes the email attractive for staff to open.`,
+          C: `It depicts physical locations, but the red color causes panic.`,
+          D: `It clearly labels critical compliance zones, allowing supervisors to inspect aisles and exits efficiently.`
+        },
+        competency: `Integrating Visual Aids for Spatial Compliance`,
+        rationale: `Highlighting fire exits in red and primary aisles in green pairs spatial clarity with the written checklist, ensuring every supervisor inspects the exact zones DOLE auditors will check.`,
+        distractors: `Visuals complement rather than replace written directives (A), serve functional navigation rather than mere decoration (B), and use standard safety red for exits rather than causing panic (C).`
+      },
+      {
+        id: 48, part: 5, stimulus: 12, key: `D`,
+        stem: `Which overall evaluative judgment regarding the two notices is best supported by communication principles?`,
+        options: {
+          A: `Version A is superior because its brief phrasing saves reading time.`,
+          B: `Version A is superior because warehouse staff already know routine inspection procedures.`,
+          C: `Version B is superior solely because of its formal vocabulary and polite greeting.`,
+          D: `Version B is superior because its content, structure, tone, and visual aids align directly with the audience and workplace purpose.`
+        },
+        competency: `Holistic Workplace Document Evaluation`,
+        rationale: `Effective workplace communication aligns all four pillars—accurate content, scannable checklist structure, authoritative yet respectful tone, and functional visual aids—to achieve error-free compliance.`,
+        distractors: `Brevity without actionable facts (A) wastes time on follow-up questions; assuming prior knowledge (B) risks safety violations; vocabulary alone (C) is insufficient without structure and visuals.`
+      },
+
+      // Stimulus 13 (49–52)
+      {
+        id: 49, part: 5, stimulus: 13, key: `A`,
+        stem: `Which typographical layout best presents the document title and logistical event details (Date, time, venue)?`,
+        options: {
+          A: `A bold, prominent centered heading, followed by date, time, and venue arranged in an aligned tabular or bulleted format.`,
+          B: `An ornate script title printed in red ink, followed by details written in an unindented paragraph.`,
+          C: `An all-capitalized, underlined header, followed by logistical details embedded within a narrative paragraph.`,
+          D: `A bold centered title, followed by all details grouped into a continuous block of text.`
+        },
+        competency: `Applying Visual Hierarchy to Document Headers`,
+        rationale: `A clear title followed by aligned date/time/venue rows lets incoming hires verify when and where to report in seconds without hunting inside dense prose.`,
+        distractors: `Ornate script (B), underlined all-caps (C), and continuous text blocks (D) introduce visual friction and hide critical logistical facts.`
+      },
+      {
+        id: 50, part: 5, stimulus: 13, key: `D`,
+        stem: `Which formatting method most effectively presents the mandatory items that new employees must bring?`,
+        options: {
+          A: `Embedding the items inside a narrative sentence formatted entirely in italicized text.`,
+          B: `Underlining and capitalizing every document requirement in running text.`,
+          C: `A paragraph utilizing alternating decorative font faces for each separate document.`,
+          D: `A distinct bold section label ("What to Bring:") followed by a clear, bulleted checklist.`
+        },
+        competency: `Formatting Mandatory Requirements as Checklists`,
+        rationale: `A bold label (“What to Bring:”) paired with a vertical bulleted list (Valid ID, TIN number, 2x2 photo) allows new employees to physically pack and verify each document before orientation day.`,
+        distractors: `Long italics (A), underlined all-caps (B), and mixed decorative fonts (C) reduce legibility and look chaotic.`
+      },
+      {
+        id: 51, part: 5, stimulus: 13, key: `A`,
+        stem: `Which structure best presents the day's schedule of orientation activities?`,
+        options: {
+          A: `A chronological numbered list or timeline showing sequential times and specific session events.`,
+          B: `An alphabetical bulleted list of activities arranged in random time order.`,
+          C: `A narrative paragraph featuring department head names set in bold lettering.`,
+          D: `A numbered list containing lengthy technical descriptions of company policies.`
+        },
+        competency: `Chronological Structuring of Event Agendas`,
+        rationale: `Orientation runs from 8:00 AM to 3:00 PM; a chronological timeline mirrors the participant’s actual day (Arrival → Meet Department Heads → Building Tour → Lunch → Wrap-up by 3:00 PM).`,
+        distractors: `Alphabetical ordering (B) scrambles the day; narrative paragraphs (C) obscure sequence; lengthy policy manuals (D) overwhelm a one-page handout.`
+      },
+      {
+        id: 52, part: 5, stimulus: 13, key: `B`,
+        stem: `Which revision of the phrase “you will meet the HR head the IT head and the finance head” is the clearest, most concise, and grammatically parallel?`,
+        options: {
+          A: `"You will meet the head of departments."`,
+          B: `"Meet the department heads of HR, IT, and Finance."`,
+          C: `"Meet the heads and bring your ID, TIN, and photo."`,
+          D: `"You will meet the heads of HR, of IT, and of Finance."`
+        },
+        competency: `Editing for Conciseness & Grammatical Parallelism`,
+        rationale: `Option B eliminates repetitive phrasing (“the HR head the IT head and the finance head”) and pairs an active verb (“Meet”) with a clean, parallel series (“HR, IT, and Finance”).`,
+        distractors: `Option A is ungrammatical and vague; Option C mixes unrelated topics (people + documents); Option D retains unnecessary wordiness (“of HR, of IT, and of Finance”).`
+      },
+
+      // Stimulus 14 (53–56)
+      {
+        id: 53, part: 5, stimulus: 14, key: `D`,
+        stem: `Which analysis of the typographical choices in the two slides is most accurate?`,
+        options: {
+          A: `Slide 1’s script title adds elegance and artistic personality to an executive briefing.`,
+          B: `Slide 1’s condensed font sizes allow a presenter to pack significantly more facts onto the screen.`,
+          C: `Slide 2’s standard fonts are readable but lack the visual flair expected in corporate decks.`,
+          D: `Slide 2’s large, clean sans-serif typography ensures effortless legibility from the back of the conference room.`
+        },
+        competency: `Evaluating Slide Typography for Distance Legibility`,
+        rationale: `In executive conference rooms, slides are projected at a distance. Slide 2’s 32-point sans-serif headline and 24-point body ensure every executive can read core results immediately without squinting.`,
+        distractors: `Slide 1’s 14pt decorative script (A) and 10pt paragraph (B) are illegible at room distance; executive decks prioritize clarity over decorative flair (C).`
+      },
+      {
+        id: 54, part: 5, stimulus: 14, key: `A`,
+        stem: `Which critique of the text styling (bold, italics, underline, ALL-CAPS, light yellow on white) in Slide 1 is most justified?`,
+        options: {
+          A: `Unregulated emphasis and all-caps styling overwhelm viewers and obscure key takeaways.`,
+          B: `The varied text styling successfully directs audience attention to multiple details at once.`,
+          C: `The emphasis is effective, though converting all sentences to italics would improve balance.`,
+          D: `The styling obscures key points, but the all-caps lettering ensures optimal legibility.`
+        },
+        competency: `Diagnosing Typographical Friction & Low Contrast`,
+        rationale: `When bold, italics, underline, and ALL-CAPS compete simultaneously—compounded by near-invisible light-yellow text on white—nothing stands out, causing immediate cognitive fatigue.`,
+        distractors: `Multiple competing emphases cancel each other out (contradicting B and C), and blocks of ALL-CAPS slow down reading speed rather than improving legibility (D).`
+      },
+      {
+        id: 55, part: 5, stimulus: 14, key: `B`,
+        stem: `Which analysis of the bulleted structure and phrasing on Slide 2 is most accurate?`,
+        options: {
+          A: `Bulleted points look less professional and authoritative than continuous narrative prose.`,
+          B: `Concise bullet points paired with key metric callouts allow executives to digest core insights instantly.`,
+          C: `The bullets are concise, but replacing them with a narrative paragraph would provide necessary context.`,
+          D: `The bullets lack sufficient detail, leaving the underlying performance results ambiguous.`
+        },
+        competency: `Optimizing Slide Information Architecture`,
+        rationale: `Pairing bold metric labels (“Overall Score,” “Response Speed,” “Primary Driver”) with exact before/after figures delivers the score, operational cause, and human driver in seconds.`,
+        distractors: `Slides are visual anchors, not printed essays—narrative paragraphs (A, C) force audiences to read instead of listening, and Slide 2’s exact numbers leave zero ambiguity (D).`
+      },
+      {
+        id: 56, part: 5, stimulus: 14, key: `D`,
+        stem: `Which overall evaluative judgment regarding the two slide designs is best supported?`,
+        options: {
+          A: `Slide 1 is superior because a single dense text block contains the entire verbal script.`,
+          B: `Slide 1 is superior because its color variety demonstrates creative presentation design.`,
+          C: `Slide 2 is superior solely because it contains fewer words than Slide 1.`,
+          D: `Slide 2 is superior because its visual hierarchy, typography, contrast, and concise wording work together to deliver a clear message.`
+        },
+        competency: `Holistic Presentation Slide Evaluation`,
+        rationale: `Slide 2 succeeds not merely through brevity (C), but because every design decision—conclusive headline, 32pt/24pt scale, dark-on-white contrast, and structured bullets—reinforces executive comprehension.`,
+        distractors: `Putting a full verbal script on a slide (A) or using unreadable colors (B) violates foundational presentation principles.`
+      },
+
+      // PART VI — Stimulus 15 (57–60)
+      {
+        id: 57, part: 6, stimulus: 15, key: `A`,
+        stem: `Which judgment regarding Kaye’s self-rating of 4 (Exemplary) in “Writing Clear Business Emails” is most justified?`,
+        options: {
+          A: `Her self-rating is inflated; while grammatically accurate, burying key requests indicates a need to improve structural clarity and directness.`,
+          B: `Her self-rating is entirely accurate because grammatical precision is the sole criterion of email excellence.`,
+          C: `Her self-rating is justified because length and narrative buildup demonstrate professional courtesy.`,
+          D: `Her self-rating is inflated because her emails are reported to contain frequent factual errors.`
+        },
+        competency: `Calibrating Self-Assessment Against Observational Feedback`,
+        rationale: `A rating of 4 (“Exemplary”) requires excellence in both accuracy and workplace usability. Burying core requests in the third paragraph forces busy bank colleagues to hunt for action items, indicating a structural clarity gap.`,
+        distractors: `Grammar alone (B) or long buildup (C) does not define exemplary business email; her supervisor explicitly praised technical accuracy, ruling out factual errors (D).`
+      },
+      {
+        id: 58, part: 6, stimulus: 15, key: `B`,
+        stem: `Which statement provides the most objective, evidence-based appraisal of Kaye’s overall workplace communication readiness?`,
+        options: {
+          A: `She is fully prepared for corporate employment because she earned top scores in two competencies.`,
+          B: `She is partly prepared; she exhibits strong teamwork and technical accuracy, but requires development in direct writing, meeting assertiveness, and emotional regulation when receiving feedback.`,
+          C: `She is entirely unprepared because two of her skill areas received low scores of 2.`,
+          D: `She is fully prepared because meeting participation is secondary to individual desk assignments.`
+        },
+        competency: `Synthesizing 360-Degree Performance Appraisals`,
+        rationale: `Option B weighs all five matrix rows fairly: Kaye excels in teamwork reliability (4) and technical accuracy, yet faces real growth needs in upfront email framing, vocal projection in meetings (2), interrupting less (3), and non-defensive feedback reception (2).`,
+        distractors: `Claiming full readiness (A, D) ignores documented supervisory gaps; calling her “entirely unprepared” (C) ignores strong teamwork, thoughtful contributions, and thorough eventual follow-through.`
+      },
+      {
+        id: 59, part: 6, stimulus: 15, key: `C`,
+        stem: `Which evaluative judgment regarding Kaye’s plan to join a competitive debate club to address her soft-spoken voice is best supported?`,
+        options: {
+          A: `Unsuitable, because her speaking and meeting contributions are already considered excellent.`,
+          B: `Unsuitable, because competitive academic debate does not develop practical corporate communication competencies.`,
+          C: `Partially suitable for vocal projection and confidence, but it does not address her critical developmental needs in active listening and receiving supervisory feedback gracefully.`,
+          D: `Fully suitable and comprehensive enough to resolve all identified communication weaknesses.`
+        },
+        competency: `Evaluating Targeted Professional Development Plans`,
+        rationale: `Competitive debate trains vocal projection and confidence—addressing her soft speaking voice—but adversarial argumentation does not build conversational patience (not interrupting colleagues) or receptive composure during supervisory critiques.`,
+        distractors: `Her speaking voice was rated 2/4 (ruling out A); debate does build useful confidence/projection (ruling out blanket dismissal in B), yet leaves listening and feedback gaps untouched (ruling out D).`
+      },
+      {
+        id: 60, part: 6, stimulus: 15, key: `B`,
+        stem: `Which professional development action plan would most effectively foster Kaye’s long-term career growth?`,
+        options: {
+          A: `Focus exclusively on teamwork tasks where her natural comfort and ratings are already high.`,
+          B: `Establish targeted goals—such as placing core requests in opening sentences, practicing conversational pause before responding, and adopting a receptive posture during feedback sessions—and actively request bi-weekly check-ins.`,
+          C: `Formulate a single general aspiration to "communicate more effectively" without specific operational milestones.`,
+          D: `Remain passive and wait for her bank supervisor to assign remedial communication tasks.`
+        },
+        competency: `Formulating Actionable Behavioral Growth Plans`,
+        rationale: `Option B translates every supervisory observation into concrete, observable habits (front-loading email asks, pausing before speaking, receptive feedback posture) supported by recurring bi-weekly check-ins for accountability.`,
+        distractors: `Coasting on strengths (A), setting vague wishes (C), or waiting passively (D) fail to close the documented communication gaps.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+
+    const appState = {
+      answers: {},       // { [itemId]: 'A' | 'B' | 'C' | 'D' }
+      partFilter: `all`, // 'all' | '1'..'6'
+      statusFilter: `all`, // 'all' | 'unanswered' | 'wrong' | 'correct'
+      solarTab: 0
+    };
+
+    const SOLAR_TABS = [
+      `<strong>Audience:</strong> Homeowner awaiting installation (Formal, Empathetic, Fact-Focused)<br><strong>Required Register:</strong> Courteous acknowledgement of patience + transparent port delay cause + concrete rescheduled date (Dec 8) + goodwill service check.`,
+      `<strong>Audience:</strong> Technician Jun (Internal Peer-to-Peer Digital Chat)<br><strong>Required Register:</strong> Direct, informal-professional, ultra-concise message carrying the exact two operational facts (2-day delay + Dec 8 install).`,
+      `<strong>Audience:</strong> All Regional Clients on Facebook (Public Brand Advisory)<br><strong>Required Register:</strong> Transparent, calm, reassuring explanation of scope (“some installations”) and port congestion without panic or slang.`
+    ];
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (saved.partFilter) appState.partFilter = String(saved.partFilter);
+            if (saved.statusFilter) appState.statusFilter = String(saved.statusFilter);
+          }
+        }
+      } catch (err) {
+        updateSaveIndicator(`Local session active`);
+      }
+
+      const partSel = document.getElementById(`part-filter`);
+      if (partSel) partSel.value = appState.partFilter;
+      const statusSel = document.getElementById(`status-filter`);
+      if (statusSel) statusSel.value = appState.statusFilter;
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Standalone mode
+      }
+    });
+
+    async function persistState() {
+      updateSaveIndicator(`Saving…`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            partFilter: appState.partFilter,
+            statusFilter: appState.statusFilter
+          });
+          updateSaveIndicator(`Progress Synced`);
+          return;
+        }
+      } catch (err) {
+        // Ignore in standalone preview
+      }
+      updateSaveIndicator(`Session Active`);
+    }
+
+    function updateSaveIndicator(msg) {
+      const el = document.getElementById(`save-status-indicator`);
+      if (el) el.textContent = msg;
+    }
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (HOISTED FUNCTIONS)
+    // =========================================================================
+
+    function selectAnswer(itemId, letter) {
+      if (appState.answers[itemId]) return; // Already evaluated; user can click Retry if desired
+      appState.answers[itemId] = letter;
+      persistState();
+      updateQuestionCardDOM(itemId);
+      updateTelemetryAndMatrix();
+    }
+
+    function retryItem(itemId) {
+      delete appState.answers[itemId];
+      persistState();
+      updateQuestionCardDOM(itemId);
+      updateTelemetryAndMatrix();
+    }
+
+    function setPartFilter(val) {
+      appState.partFilter = val;
+      persistState();
+      renderAssessmentBody();
+      updateTelemetryAndMatrix();
+    }
+
+    function setStatusFilter(val) {
+      appState.statusFilter = val;
+      persistState();
+      renderAssessmentBody();
+      updateTelemetryAndMatrix();
+    }
+
+    function jumpToItem(itemId) {
+      const item = ITEMS.find(function (x) { return x.id === itemId; });
+      if (!item) return;
+
+      // Ensure item is visible under current filters
+      let needsRerender = false;
+      if (appState.partFilter !== `all` && Number(appState.partFilter) !== item.part) {
+        appState.partFilter = `all`;
+        const partSel = document.getElementById(`part-filter`);
+        if (partSel) partSel.value = `all`;
+        needsRerender = true;
+      }
+      if (appState.statusFilter !== `all`) {
+        appState.statusFilter = `all`;
+        const statusSel = document.getElementById(`status-filter`);
+        if (statusSel) statusSel.value = `all`;
+        needsRerender = true;
+      }
+      if (needsRerender) {
+        persistState();
+        renderAssessmentBody();
+      }
+
+      const target = document.getElementById(`item-card-` + itemId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+        target.focus({ preventScroll: true });
+      }
+    }
+
+    function switchSolarTab(btn, idx) {
+      appState.solarTab = idx;
+      const parent = btn.parentElement;
+      if (parent) {
+        const tabs = parent.querySelectorAll(`.channel-tab-btn`);
+        tabs.forEach(function (t, i) {
+          t.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+        });
+      }
+      const preview = document.getElementById(`solar-channel-preview`);
+      if (preview && SOLAR_TABS[idx]) {
+        preview.innerHTML = SOLAR_TABS[idx];
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-secondary`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Confirm Reset?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-secondary`);
+            btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i> Reset`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-secondary`);
+      btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i> Reset`;
+      appState.answers = {};
+      appState.partFilter = `all`;
+      appState.statusFilter = `all`;
+      const partSel = document.getElementById(`part-filter`);
+      if (partSel) partSel.value = `all`;
+      const statusSel = document.getElementById(`status-filter`);
+      if (statusSel) statusSel.value = `all`;
+      persistState();
+      renderAll();
+    }
+
+    function exportResultsCsv() {
+      const rows = [
+        [`Item No.`, `Part`, `Selected Answer`, `Correct Key`, `Status`, `Target Competency`]
+      ];
+      ITEMS.forEach(function (item) {
+        const chosen = appState.answers[item.id] || `Unanswered`;
+        const status = !appState.answers[item.id]
+          ? `Unanswered`
+          : (chosen === item.key ? `Correct` : `Incorrect`);
+        const safeComp = `"` + item.competency.replace(/"/g, `""`) + `"`;
+        rows.push([item.id, `Part ` + item.part, chosen, item.key, status, safeComp]);
+      });
+      const csvString = rows.map(function (r) { return r.join(`,`); }).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvString,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `effective_communication_assessment_results.csv`
+        });
+      } else {
+        const blob = new Blob([csvString], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `effective_communication_assessment_results.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // =========================================================================
+    // RENDERING ENGINE
+    // =========================================================================
+
+    function renderAll() {
+      renderAssessmentBody();
+      updateTelemetryAndMatrix();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function itemMatchesFilters(item) {
+      if (appState.partFilter !== `all` && Number(appState.partFilter) !== item.part) {
+        return false;
+      }
+      const chosen = appState.answers[item.id];
+      if (appState.statusFilter === `unanswered` && chosen) return false;
+      if (appState.statusFilter === `correct` && chosen !== item.key) return false;
+      if (appState.statusFilter === `wrong` && (!chosen || chosen === item.key)) return false;
+      return true;
+    }
+
+    function renderAssessmentBody() {
+      const root = document.getElementById(`assessment-root`);
+      if (!root) return;
+
+      const visibleItems = ITEMS.filter(itemMatchesFilters);
+      const countEl = document.getElementById(`visible-count-label`);
+      if (countEl) {
+        countEl.textContent = `Showing ` + visibleItems.length + ` of 60 items`;
+      }
+
+      if (visibleItems.length === 0) {
+        root.innerHTML = `
+          <div class="empty-banner">
+            <h2 style="font-family:var(--font-headline);margin:0 0 var(--space-xs) 0;">No items match the current filter</h2>
+            <p style="margin:0 0 var(--space-md) 0;color:var(--on-surface-variant);">
+              Adjust your Examination Part or Response Status filter to continue reviewing items.
+            </p>
+            <button type="button" class="btn btn-primary" onclick="resetFiltersOnly()">Show All 60 Items</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      PARTS.forEach(function (part) {
+        const partStimuli = STIMULI.filter(function (s) { return s.part === part.id; });
+        const partHasVisible = partStimuli.some(function (s) {
+          return visibleItems.some(function (it) { return it.stimulus === s.id; });
+        });
+        if (!partHasVisible) return;
+
+        html += `
+          <section aria-labelledby="part-head-${part.id}">
+            <div class="part-header">
+              <h2 class="part-title" id="part-head-${part.id}">${part.roman}. ${part.title}</h2>
+              <span class="index-num">${part.range}</span>
+            </div>
+        `;
+
+        partStimuli.forEach(function (stim) {
+          const stimItems = visibleItems.filter(function (it) { return it.stimulus === stim.id; });
+          if (stimItems.length === 0) return;
+
+          html += `
+            <article class="stimulus-module" id="stimulus-${stim.id}">
+              <div class="stimulus-panel">
+                <div class="stimulus-header">
+                  <div>
+                    <div class="stimulus-tag" style="margin-bottom:var(--space-xs);display:inline-block;">${stim.tag}</div>
+                    <h3 class="stimulus-title">${stim.title}</h3>
+                    <div style="font-size:0.8rem;color:var(--on-surface-variant);margin-top:2px;">${stim.subtitle}</div>
+                  </div>
+                </div>
+                ${stim.renderVisual()}
+              </div>
+              <div class="questions-stack">
+                ${stimItems.map(renderQuestionCardHTML).join(``)}
+              </div>
+            </article>
+          `;
+        });
+
+        html += `</section>`;
+      });
+
+      root.innerHTML = html;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function resetFiltersOnly() {
+      appState.partFilter = `all`;
+      appState.statusFilter = `all`;
+      const partSel = document.getElementById(`part-filter`);
+      if (partSel) partSel.value = `all`;
+      const statusSel = document.getElementById(`status-filter`);
+      if (statusSel) statusSel.value = `all`;
+      persistState();
+      renderAssessmentBody();
+      updateTelemetryAndMatrix();
+    }
+
+    function renderQuestionCardHTML(item) {
+      const chosen = appState.answers[item.id];
+      const isAnswered = Boolean(chosen);
+      const isCorrect = isAnswered && chosen === item.key;
+
+      let cardStateClass = ``;
+      let statusPill = `<span class="question-status-pill pill-pending">Unanswered</span>`;
+      if (isAnswered) {
+        cardStateClass = isCorrect ? `state-correct` : `state-wrong`;
+        statusPill = isCorrect
+          ? `<span class="question-status-pill pill-correct">Correct · Key ${item.key}</span>`
+          : `<span class="question-status-pill pill-wrong">Needs Review · Key ${item.key}</span>`;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optionsHTML = letters.map(function (ltr) {
+        let btnClass = `choice-btn`;
+        let badge = ``;
+        if (isAnswered) {
+          if (ltr === item.key) {
+            btnClass += ` is-right-key`;
+            badge = `<span class="choice-tag">Correct Key</span>`;
+          } else if (ltr === chosen) {
+            btnClass += ` is-user-wrong`;
+            badge = `<span class="choice-tag">Your Choice</span>`;
+          } else {
+            btnClass += ` is-dimmed`;
+          }
+        }
+        return `
+          <button
+            type="button"
+            class="${btnClass}"
+            ${isAnswered ? `disabled` : ``}
+            aria-pressed="${chosen === ltr ? `true` : `false`}"
+            onclick="selectAnswer(${item.id}, '${ltr}')"
+          >
+            <span class="choice-letter">${ltr}</span>
+            <span>${item.options[ltr]}</span>
+            ${badge}
+          </button>
+        `;
+      }).join(``);
+
+      let rationaleHTML = ``;
+      if (isAnswered) {
+        rationaleHTML = `
+          <div class="rationale-box" role="status">
+            <div class="rationale-header">
+              <span class="rationale-verdict ${isCorrect ? `verdict-ok` : `verdict-err`}">
+                ${isCorrect
+                  ? `Verified Correct (${item.key})`
+                  : `Selected ${chosen} — Verified Correct Answer is ${item.key}`}
+              </span>
+              <span class="competency-badge">${item.competency}</span>
+            </div>
+            <p class="rationale-body"><strong>Pedagogical Rationale:</strong> ${item.rationale}</p>
+            <p class="rationale-distractors"><strong>Why Other Options Fall Short:</strong> ${item.distractors}</p>
+            <div class="rationale-footer">
+              <button type="button" class="retry-link" onclick="retryItem(${item.id})">Clear &amp; Re-attempt Item ${item.id}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="question-card ${cardStateClass}" id="item-card-${item.id}" tabindex="-1">
+          <div class="question-top">
+            <span class="question-num">Item ${String(item.id).padStart(2, `0`)}</span>
+            ${statusPill}
+          </div>
+          <p class="question-stem">${item.id}. ${item.stem}</p>
+          <div class="choices-list">
+            ${optionsHTML}
+          </div>
+          ${rationaleHTML}
+        </div>
+      `;
+    }
+
+    function updateQuestionCardDOM(itemId) {
+      const item = ITEMS.find(function (x) { return x.id === itemId; });
+      if (!item) return;
+      const existing = document.getElementById(`item-card-` + itemId);
+      if (!existing) return;
+
+      // If filtering by unanswered/wrong/correct and it no longer matches, re-render smoothly
+      if (!itemMatchesFilters(item)) {
+        renderAssessmentBody();
+        return;
+      }
+
+      const wrapper = document.createElement(`div`);
+      wrapper.innerHTML = renderQuestionCardHTML(item).trim();
+      const newCard = wrapper.firstElementChild;
+      if (newCard && existing.parentNode) {
+        existing.parentNode.replaceChild(newCard, existing);
+      }
+    }
+
+    function updateTelemetryAndMatrix() {
+      const answeredIds = Object.keys(appState.answers);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      ITEMS.forEach(function (it) {
+        const ch = appState.answers[it.id];
+        if (ch) {
+          if (ch === it.key) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const progEl = document.getElementById(`metric-progress`);
+      const progSub = document.getElementById(`metric-progress-sub`);
+      const barOk = document.getElementById(`bar-correct`);
+      const barErr = document.getElementById(`bar-wrong`);
+
+      if (progEl) progEl.textContent = answeredCount + ` / 60`;
+      if (progSub) {
+        const pctDone = Math.round((answeredCount / 60) * 100);
+        progSub.textContent = answeredCount === 0
+          ? `Select an answer below to begin`
+          : pctDone + `% completed · ` + (60 - answeredCount) + ` remaining`;
+      }
+      if (barOk) barOk.style.width = ((correctCount / 60) * 100).toFixed(1) + `%`;
+      if (barErr) barErr.style.width = ((wrongCount / 60) * 100).toFixed(1) + `%`;
+
+      const accEl = document.getElementById(`metric-accuracy`);
+      const accSub = document.getElementById(`metric-accuracy-sub`);
+      if (accEl) {
+        accEl.textContent = answeredCount === 0
+          ? `—`
+          : Math.round((correctCount / answeredCount) * 100) + `%`;
+      }
+      if (accSub) {
+        accSub.textContent = correctCount + ` correct · ` + wrongCount + ` to review`;
+      }
+
+      // Compute Part breakdown & Readiness
+      const partStats = PARTS.map(function (p) {
+        const pItems = ITEMS.filter(function (it) { return it.part === p.id; });
+        const pAns = pItems.filter(function (it) { return Boolean(appState.answers[it.id]); });
+        const pRight = pAns.filter(function (it) { return appState.answers[it.id] === it.key; });
+        return {
+          part: p,
+          total: pItems.length,
+          answered: pAns.length,
+          correct: pRight.length,
+          pct: pAns.length > 0 ? Math.round((pRight.length / pAns.length) * 100) : null
+        };
+      });
+
+      const readyEl = document.getElementById(`metric-readiness`);
+      const readySub = document.getElementById(`metric-readiness-sub`);
+      if (readyEl && readySub) {
+        if (answeredCount === 0) {
+          readyEl.textContent = `Awaiting Data`;
+          readySub.textContent = `Answer items to profile strengths & gaps`;
+        } else {
+          const overallPct = Math.round((correctCount / answeredCount) * 100);
+          let tier = `Developing`;
+          if (overallPct >= 85) tier = `Exemplary`;
+          else if (overallPct >= 70) tier = `Proficient`;
+          else if (overallPct < 50) tier = `Needs Focus`;
+          readyEl.textContent = tier;
+
+          const evaluatedParts = partStats.filter(function (s) { return s.pct !== null; });
+          evaluatedParts.sort(function (a, b) { return b.pct - a.pct; });
+          const top = evaluatedParts[0];
+          const low = evaluatedParts[evaluatedParts.length - 1];
+          readySub.textContent = evaluatedParts.length > 1
+            ? `Strongest: ` + top.part.roman + ` (` + top.pct + `%) · Focus: ` + low.part.roman + ` (` + low.pct + `%)`
+            : `Leading in ` + top.part.roman + ` (` + top.pct + `% accuracy)`;
+        }
+      }
+
+      // Render Domain Bars
+      const domainContainer = document.getElementById(`domain-bars-container`);
+      if (domainContainer) {
+        domainContainer.innerHTML = partStats.map(function (s) {
+          const fillWidth = s.pct !== null ? s.pct : 0;
+          const labelVal = s.answered === 0
+            ? `0/` + s.total
+            : s.correct + `/` + s.answered + ` (` + s.pct + `%)`;
+          return `
+            <div class="domain-bar-card">
+              <div class="domain-bar-top">
+                <span>${s.part.roman}</span>
+                <span class="index-num">${labelVal}</span>
+              </div>
+              <div class="domain-bar-track">
+                <div class="domain-bar-fill" style="width:${fillWidth}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Render 60-Item Navigator Matrix
+      const matrixEl = document.getElementById(`item-matrix`);
+      if (matrixEl) {
+        matrixEl.innerHTML = ITEMS.map(function (it) {
+          const ch = appState.answers[it.id];
+          let cls = `matrix-cell`;
+          let stateLabel = `Unanswered`;
+          if (ch) {
+            if (ch === it.key) {
+              cls += ` is-correct`;
+              stateLabel = `Correct`;
+            } else {
+              cls += ` is-wrong`;
+              stateLabel = `Needs Review`;
+            }
+          }
+          return `<button type="button" class="${cls}" title="Item ${it.id} (${stateLabel})" aria-label="Jump to Item ${it.id}, ${stateLabel}" onclick="jumpToItem(${it.id})">${String(it.id).padStart(2, `0`)}</button>`;
+        }).join(``);
+      }
+    }
+  </script>
+</body>
+</html>
